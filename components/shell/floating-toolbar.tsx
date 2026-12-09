@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
 import {
   PanelLeft,
   Search,
@@ -35,7 +36,7 @@ import { PromptMenu } from "@/components/shell/prompt-menu";
 import { stopAllSounds } from "@/lib/audio/sound-engine";
 import { cn } from "@/lib/utils";
 
-type ToolbarMode = "component" | "themes" | "motion" | "sounds" | "default";
+type ToolbarMode = "component" | "catalog" | "themes" | "motion" | "sounds" | "default";
 
 export function FloatingToolbar() {
   const pathname = usePathname();
@@ -66,6 +67,11 @@ export function FloatingToolbar() {
 
   const [copiedPkg, setCopiedPkg] = useState(false);
   const [promptOpen, setPromptOpen] = useState(false);
+  const prefersReduced = useReducedMotion();
+
+  const layoutTransition = prefersReduced
+    ? { duration: 0 }
+    : { type: "spring" as const, stiffness: 380, damping: 32, mass: 0.85 };
 
   const mode: ToolbarMode = pathname.startsWith("/sounds")
     ? "sounds"
@@ -73,9 +79,11 @@ export function FloatingToolbar() {
       ? "motion"
       : pathname.startsWith("/themes")
         ? "themes"
-        : pathname.startsWith("/components/") && pathname !== "/components"
-          ? "component"
-          : "default";
+        : pathname === "/components" || pathname === "/components/"
+          ? "catalog"
+          : pathname.startsWith("/components/")
+            ? "component"
+            : "default";
 
   const slugFromPath =
     mode === "component"
@@ -115,101 +123,134 @@ export function FloatingToolbar() {
       aria-label="Floating workspace controls"
       className="fixed bottom-2.5 sm:bottom-3.5 inset-x-0 z-50 flex justify-center px-2 pointer-events-none"
     >
-      <div className="relative pointer-events-auto flex max-w-[calc(100vw-16px)] flex-wrap items-center justify-center gap-1 py-0.5">
-        {/* Group A: Home (logomark only), Sidebar, Search */}
-        <div className={pillClass}>
-          <Link
-            href="/"
-            aria-label="Home"
-            title="Home"
-            className={cn(iconBtnClass, "text-[var(--ws-text-primary)]")}
+      <LayoutGroup id="floating-toolbar">
+        <motion.div
+          layout={!prefersReduced}
+          transition={layoutTransition}
+          className="relative pointer-events-auto flex max-w-[calc(100vw-16px)] flex-wrap items-center justify-center gap-1 py-0.5"
+        >
+          {/* Group A: Home (logomark only), Sidebar, Search */}
+          <motion.div
+            layout={!prefersReduced}
+            layoutId="toolbar-nav-pill"
+            transition={layoutTransition}
+            className={pillClass}
           >
-            <KineticBrandMark size={14} />
-          </Link>
-          <button
-            type="button"
-            onClick={() => setSidebarOpen(!sidebarOpen)}
-            aria-label="Toggle navigation"
-            title="Navigation"
-            className={iconBtnClass}
-          >
-            <PanelLeft className="h-3 w-3" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setCommandOpen(true)}
-            aria-label="Open command palette (Cmd+K)"
-            title="Search components (⌘K)"
-            className="relative inline-flex h-6 items-center gap-1.5 rounded-full px-2 text-[11px] text-[var(--ws-text-secondary)] hover:bg-[var(--ws-surface-hover)] hover:text-[var(--ws-text-primary)] transition-colors cursor-pointer after:absolute after:-inset-1 after:content-['']"
-          >
-            <Search className="h-3 w-3" aria-hidden="true" />
-            <kbd className="hidden sm:inline font-mono text-[9px] opacity-75">⌘K</kbd>
-          </button>
-        </div>
-
-        {/* Group B: Package / Prompt / Sound Lab */}
-        {mode === "sounds" ? (
-          <div className={pillClass}>
-            <button
-              type="button"
-              onClick={toggleSound}
-              aria-pressed={soundEnabled}
-              aria-label={`Sound: ${soundEnabled ? "ON" : "OFF"}`}
-              title="Toggle Sound Feedback"
-              className="inline-flex h-6 items-center gap-1 rounded-full px-2 text-[11px] font-medium text-[var(--ws-text-primary)] hover:bg-[var(--ws-surface-hover)] cursor-pointer"
+            <Link
+              href="/"
+              aria-label="Home"
+              title="Home"
+              className={cn(iconBtnClass, "text-[var(--ws-text-primary)]")}
             >
-              {soundEnabled ? (
-                <Volume2 className="h-3 w-3 text-emerald-500" aria-hidden="true" />
-              ) : (
-                <VolumeX className="h-3 w-3 text-[var(--ws-text-secondary)]" aria-hidden="true" />
-              )}
-              <span>{soundEnabled ? "On" : "Off"}</span>
-            </button>
+              <KineticBrandMark size={14} />
+            </Link>
             <button
               type="button"
-              onClick={() => stopAllSounds()}
-              aria-label="Stop All"
-              title="Stop All Sounds"
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              aria-label="Toggle navigation"
+              title="Navigation"
               className={iconBtnClass}
             >
-              <Square className="h-2.5 w-2.5" aria-hidden="true" />
+              <PanelLeft className="h-3 w-3" aria-hidden="true" />
             </button>
-          </div>
-        ) : (
-          <div className={pillClass}>
             <button
               type="button"
-              onClick={copyPackage}
-              aria-label={`Copy package identifier ${packageId}`}
-              title={`Copy ${packageId}`}
-              className="hidden sm:inline-flex h-6 items-center gap-1.5 rounded-full px-2 text-[11px] text-[var(--ws-text-primary)] hover:bg-[var(--ws-surface-hover)] transition-colors cursor-pointer"
+              onClick={() => setCommandOpen(true)}
+              aria-label="Open command palette (Cmd+K)"
+              title="Search components (⌘K)"
+              className="relative inline-flex h-6 items-center gap-1.5 rounded-full px-2 text-[11px] text-[var(--ws-text-secondary)] hover:bg-[var(--ws-surface-hover)] hover:text-[var(--ws-text-primary)] transition-colors cursor-pointer after:absolute after:-inset-1 after:content-['']"
             >
-              <span className="font-mono text-[10px] truncate max-w-[140px]">{packageId}</span>
-              {copiedPkg ? (
-                <Check className="h-2.5 w-2.5 text-emerald-500 shrink-0" aria-hidden="true" />
-              ) : (
-                <Copy className="h-2.5 w-2.5 text-[var(--ws-text-secondary)] shrink-0" aria-hidden="true" />
-              )}
+              <Search className="h-3 w-3" aria-hidden="true" />
+              <kbd className="hidden sm:inline font-mono text-[9px] opacity-75">⌘K</kbd>
             </button>
+          </motion.div>
 
-            <button
-              type="button"
-              onClick={() => setPromptOpen((v) => !v)}
-              aria-expanded={promptOpen}
-              aria-label="Copy prompt options"
-              title="Copy AI integration prompt"
-              className="inline-flex h-6 items-center gap-1 rounded-full px-2 text-[11px] font-medium text-[var(--ws-text-primary)] hover:bg-[var(--ws-surface-hover)] transition-colors cursor-pointer"
-            >
-              <Copy className="h-3 w-3 text-[var(--ws-text-secondary)]" aria-hidden="true" />
-              <span className="hidden md:inline">Prompt</span>
-              <ChevronDown className="h-2.5 w-2.5 text-[var(--ws-text-secondary)]" aria-hidden="true" />
-            </button>
-          </div>
-        )}
+          {/* Group B: Package / Prompt / Sound Lab (morphs in/out smoothly) */}
+          <AnimatePresence initial={false} mode="popLayout">
+            {mode === "sounds" ? (
+              <motion.div
+                key="toolbar-sounds-pill"
+                layout={!prefersReduced}
+                initial={prefersReduced ? false : { opacity: 0, scale: 0.92 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={prefersReduced ? undefined : { opacity: 0, scale: 0.92 }}
+                transition={layoutTransition}
+                className={pillClass}
+              >
+                <button
+                  type="button"
+                  onClick={toggleSound}
+                  aria-pressed={soundEnabled}
+                  aria-label={`Sound: ${soundEnabled ? "ON" : "OFF"}`}
+                  title="Toggle Sound Feedback"
+                  className="inline-flex h-6 items-center gap-1 rounded-full px-2 text-[11px] font-medium text-[var(--ws-text-primary)] hover:bg-[var(--ws-surface-hover)] cursor-pointer"
+                >
+                  {soundEnabled ? (
+                    <Volume2 className="h-3 w-3 text-emerald-500" aria-hidden="true" />
+                  ) : (
+                    <VolumeX className="h-3 w-3 text-[var(--ws-text-secondary)]" aria-hidden="true" />
+                  )}
+                  <span>{soundEnabled ? "On" : "Off"}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => stopAllSounds()}
+                  aria-label="Stop All"
+                  title="Stop All Sounds"
+                  className={iconBtnClass}
+                >
+                  <Square className="h-2.5 w-2.5" aria-hidden="true" />
+                </button>
+              </motion.div>
+            ) : mode !== "catalog" ? (
+              <motion.div
+                key="toolbar-package-pill"
+                layout={!prefersReduced}
+                initial={prefersReduced ? false : { opacity: 0, scale: 0.92 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={prefersReduced ? undefined : { opacity: 0, scale: 0.92 }}
+                transition={layoutTransition}
+                className={pillClass}
+              >
+                <button
+                  type="button"
+                  onClick={copyPackage}
+                  aria-label={`Copy package identifier ${packageId}`}
+                  title={`Copy ${packageId}`}
+                  className="hidden sm:inline-flex h-6 items-center gap-1.5 rounded-full px-2 text-[11px] text-[var(--ws-text-primary)] hover:bg-[var(--ws-surface-hover)] transition-colors cursor-pointer"
+                >
+                  <span className="font-mono text-[10px] truncate max-w-[140px]">{packageId}</span>
+                  {copiedPkg ? (
+                    <Check className="h-2.5 w-2.5 text-emerald-500 shrink-0" aria-hidden="true" />
+                  ) : (
+                    <Copy className="h-2.5 w-2.5 text-[var(--ws-text-secondary)] shrink-0" aria-hidden="true" />
+                  )}
+                </button>
 
-        {/* Group C: Preview Controls (Viewport, Replay, Reset, Inspect, Hide/Show Text, Independent Themes) */}
-        <div className={pillClass}>
-          {mode !== "sounds" && (
+                <button
+                  type="button"
+                  onClick={() => setPromptOpen((v) => !v)}
+                  aria-expanded={promptOpen}
+                  aria-label="Copy prompt options"
+                  title="Copy AI integration prompt"
+                  className="inline-flex h-6 items-center gap-1 rounded-full px-2 text-[11px] font-medium text-[var(--ws-text-primary)] hover:bg-[var(--ws-surface-hover)] transition-colors cursor-pointer"
+                >
+                  <Copy className="h-3 w-3 text-[var(--ws-text-secondary)]" aria-hidden="true" />
+                  <span className="hidden md:inline">Prompt</span>
+                  <ChevronDown className="h-2.5 w-2.5 text-[var(--ws-text-secondary)]" aria-hidden="true" />
+                </button>
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
+
+          {/* Group C: Preview Controls (morphs smoothly from theme-only on /components to full controls on /components/[slug]) */}
+          <motion.div
+            layout={!prefersReduced}
+            layoutId="toolbar-controls-pill"
+            transition={layoutTransition}
+            className={pillClass}
+          >
+          {mode !== "sounds" && mode !== "catalog" && (
             <>
               <div className="hidden md:flex items-center gap-0.5">
                 <button
@@ -358,7 +399,9 @@ export function FloatingToolbar() {
             </>
           )}
 
-          <div className="mx-0.5 h-3.5 w-px bg-[var(--ws-border-subtle)]" aria-hidden="true" />
+          {mode !== "sounds" && mode !== "catalog" && (
+            <div className="mx-0.5 h-3.5 w-px bg-[var(--ws-border-subtle)]" aria-hidden="true" />
+          )}
 
           <button
             type="button"
@@ -373,14 +416,15 @@ export function FloatingToolbar() {
               <Moon className="h-3 w-3" aria-hidden="true" />
             )}
           </button>
-        </div>
+          </motion.div>
 
-        <PromptMenu
-          open={promptOpen}
-          onClose={() => setPromptOpen(false)}
-          slug={slugFromPath}
-        />
-      </div>
+          <PromptMenu
+            open={promptOpen}
+            onClose={() => setPromptOpen(false)}
+            slug={slugFromPath}
+          />
+        </motion.div>
+      </LayoutGroup>
     </div>
   );
 }

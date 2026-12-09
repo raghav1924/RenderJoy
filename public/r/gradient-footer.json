@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gradient-footer",
+  "type": "registry:component",
+  "title": "Gradient Footer",
+  "description": "Ambient accent-gradient footer with interactive operational status pill.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/gradient-footer.tsx",
+      "type": "registry:component",
+      "target": "components/renderjoy/gradient-footer.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface GradientFooterProps {\n  brand?: string;\n  className?: string;\n}\n\n/**\n * Ambient accent-gradient footer with interactive status pill.\n */\nexport function GradientFooter({\n  brand = \"RenderJoy Studio\",\n  className = \"\",\n}: GradientFooterProps) {\n  const [expanded, setExpanded] = useState(false);\n\n  return (\n    <footer\n      style={{\n        backgroundImage: \"linear-gradient(135deg, var(--mm-surface) 40%, color-mix(in srgb, var(--mm-accent) 18%, var(--mm-surface)))\",\n      }}\n      className={`w-full max-w-lg rounded-2xl border border-[var(--mm-border)] p-5 text-left space-y-3 ${className}`.trim()}\n    >\n      <div className=\"flex items-center justify-between gap-3\">\n        <span className=\"text-sm font-bold text-[var(--mm-fg)]\">{brand}</span>\n        <button\n          type=\"button\"\n          onClick={() => setExpanded((e) => !e)}\n          aria-expanded={expanded}\n          className=\"rounded-full border border-[var(--mm-border)] bg-[var(--mm-bg)] px-3 py-1 font-mono text-[10px] text-[var(--mm-accent)] cursor-pointer\"\n        >\n          {expanded ? \"Hide Status\" : \"All Systems Operational\"}\n        </button>\n      </div>\n      {expanded && (\n        <p className=\"font-mono text-[11px] text-[var(--mm-fg-muted)]\">\n          Registry CDN: 14ms · Static SSG: 100%\n        </p>\n      )}\n    </footer>\n  );\n}\n"
+    }
+  ]
+}

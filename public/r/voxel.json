@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "voxel",
+  "type": "registry:component",
+  "title": "Voxel",
+  "description": "Interactive isometric 3D voxel cube cluster with selectable illumination.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/voxel.tsx",
+      "type": "registry:component",
+      "target": "components/renderjoy/voxel.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nconst CUBES = [\n  { id: \"c1\", label: \"North Voxel\", x: 50, y: 24 },\n  { id: \"c2\", label: \"West Voxel\", x: 30, y: 42 },\n  { id: \"c3\", label: \"East Voxel\", x: 70, y: 42 },\n  { id: \"c4\", label: \"Core Voxel\", x: 50, y: 58 },\n];\n\nexport interface VoxelProps {\n  className?: string;\n}\n\n/**\n * Interactive isometric 3D voxel cube cluster with selectable cube illumination.\n */\nexport function Voxel({ className = \"\" }: VoxelProps) {\n  const [litIds, setLitIds] = useState<string[]>([\"c1\", \"c4\"]);\n\n  const toggleCube = (id: string) => {\n    setLitIds((prev) =>\n      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]\n    );\n  };\n\n  return (\n    <div\n      className={`inline-flex flex-col items-center gap-3 rounded-2xl border border-[var(--mm-border)] bg-[var(--mm-surface)] p-4 ${className}`.trim()}\n    >\n      <svg viewBox=\"0 0 100 84\" className=\"h-24 w-28 rounded-xl border border-[var(--mm-border)] bg-[var(--mm-bg)]\" aria-label=\"Isometric voxel cluster\">\n        {CUBES.map((c) => {\n          const lit = litIds.includes(c.id);\n          return (\n            <polygon\n              key={c.id}\n              points={`${c.x},${c.y - 12} ${c.x + 14},${c.y - 4} ${c.x + 14},${c.y + 10} ${c.x},${c.y + 18} ${c.x - 14},${c.y + 10} ${c.x - 14},${c.y - 4}`}\n              fill={lit ? \"var(--mm-accent)\" : \"var(--mm-surface)\"}\n              fillOpacity={lit ? 0.85 : 1}\n              stroke=\"var(--mm-border)\"\n              strokeWidth=\"1.5\"\n            />\n          );\n        })}\n      </svg>\n\n      <div className=\"flex flex-wrap justify-center gap-1\">\n        {CUBES.map((c) => {\n          const lit = litIds.includes(c.id);\n          return (\n            <button\n              key={c.id}\n              type=\"button\"\n              onClick={() => toggleCube(c.id)}\n              aria-pressed={lit}\n              className={`rounded-full px-2 py-0.5 font-mono text-[10px] cursor-pointer ${\n                lit\n                  ? \"bg-[var(--mm-accent)] text-[var(--mm-accent-fg)] font-semibold\"\n                  : \"border border-[var(--mm-border)] bg-[var(--mm-bg)] text-[var(--mm-fg-muted)]\"\n              }`}\n            >\n              {c.label.split(\" \")[0]}\n            </button>\n          );\n        })}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

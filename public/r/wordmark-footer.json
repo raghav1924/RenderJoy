@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wordmark-footer",
+  "type": "registry:component",
+  "title": "Wordmark Footer",
+  "description": "Oversized editorial wordmark footer with interactive link highlights.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/wordmark-footer.tsx",
+      "type": "registry:component",
+      "target": "components/renderjoy/wordmark-footer.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nconst LINKS = [\"Components\", \"Themes\", \"Docs\", \"Pricing\"];\n\nexport interface WordmarkFooterProps {\n  wordmark?: string;\n  className?: string;\n}\n\n/**\n * Oversized editorial wordmark footer with interactive link highlights.\n */\nexport function WordmarkFooter({\n  wordmark = \"RENDERJOY\",\n  className = \"\",\n}: WordmarkFooterProps) {\n  const [active, setActive] = useState(LINKS[0]);\n\n  return (\n    <footer\n      className={`w-full max-w-lg rounded-2xl border border-[var(--mm-border)] bg-[var(--mm-surface)] p-5 text-left space-y-4 ${className}`.trim()}\n    >\n      <div className=\"flex flex-wrap gap-2\">\n        {LINKS.map((link) => (\n          <button\n            key={link}\n            type=\"button\"\n            onClick={() => setActive(link)}\n            aria-pressed={active === link}\n            className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] cursor-pointer ${\n              active === link\n                ? \"bg-[var(--mm-accent)] text-[var(--mm-accent-fg)] font-semibold\"\n                : \"border border-[var(--mm-border)] text-[var(--mm-fg-muted)]\"\n            }`}\n          >\n            {link}\n          </button>\n        ))}\n      </div>\n      <p className=\"font-mono text-3xl sm:text-4xl font-black tracking-[0.18em] text-[var(--mm-fg)]\">\n        {wordmark}\n      </p>\n    </footer>\n  );\n}\n"
+    }
+  ]
+}

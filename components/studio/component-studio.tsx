@@ -161,10 +161,26 @@ import { RadialHubDiagram } from "@/registry/components/radial-hub-diagram";
 import { IntegrationBeams } from "@/registry/components/integration-beams";
 import { TeamSection } from "@/registry/components/team-section";
 import { BlogSection } from "@/registry/components/blog-section";
+import { WorldMap } from "@/registry/components/world-map";
+import { DottedGlobe } from "@/registry/components/dotted-globe";
+import { DitherHeatmap } from "@/registry/components/dither-heatmap";
+import { DitherPie } from "@/registry/components/dither-pie";
 import { WordmarkFooter } from "@/registry/components/wordmark-footer";
 import { GradientFooter } from "@/registry/components/gradient-footer";
 import { EditorialHero } from "@/registry/components/editorial-hero";
 import { ScenicHero } from "@/registry/components/scenic-hero";
+import { CodeRain } from "@/registry/components/code-rain";
+import { LiquidGradient } from "@/registry/components/liquid-gradient";
+import { Eclipse } from "@/registry/components/eclipse";
+import { Caustics } from "@/registry/components/caustics";
+import { Ferrofluid } from "@/registry/components/ferrofluid";
+import { Cymatics } from "@/registry/components/cymatics";
+import { ThinFilm } from "@/registry/components/thin-film";
+import { Streaks } from "@/registry/components/streaks";
+import { Magma } from "@/registry/components/magma";
+import { Warp } from "@/registry/components/warp";
+import { Galaxy } from "@/registry/components/galaxy";
+import { Voxel } from "@/registry/components/voxel";
 import { ComponentDocs } from "@/components/documentation/component-docs";
 import { RenderJoyTheme } from "@/components/theme/theme-scope";
 import { Lock } from "lucide-react";
@@ -955,6 +971,14 @@ export function ComponentStudio({
         return <TeamSection />;
       case "blog-section":
         return <BlogSection />;
+      case "world-map":
+        return <WorldMap />;
+      case "dotted-globe":
+        return <DottedGlobe />;
+      case "dither-heatmap":
+        return <DitherHeatmap />;
+      case "dither-pie":
+        return <DitherPie />;
       case "wordmark-footer":
         return <WordmarkFooter />;
       case "gradient-footer":
@@ -963,6 +987,30 @@ export function ComponentStudio({
         return <EditorialHero />;
       case "scenic-hero":
         return <ScenicHero />;
+      case "code-rain":
+        return <CodeRain />;
+      case "liquid-gradient":
+        return <LiquidGradient />;
+      case "eclipse":
+        return <Eclipse />;
+      case "caustics":
+        return <Caustics />;
+      case "ferrofluid":
+        return <Ferrofluid />;
+      case "cymatics":
+        return <Cymatics />;
+      case "thin-film":
+        return <ThinFilm />;
+      case "streaks":
+        return <Streaks />;
+      case "magma":
+        return <Magma />;
+      case "warp":
+        return <Warp />;
+      case "galaxy":
+        return <Galaxy />;
+      case "voxel":
+        return <Voxel />;
       case "tactile-3d-button":
         return (
           <div className="flex flex-wrap items-center justify-center gap-4">

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "galaxy",
+  "type": "registry:component",
+  "title": "Galaxy",
+  "description": "Spiral-arm galaxy SVG star cluster with arm-count presets.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/galaxy.tsx",
+      "type": "registry:component",
+      "target": "components/renderjoy/galaxy.tsx",
+      "content": "\"use client\";\n\nimport React, { useMemo, useState } from \"react\";\n\nexport interface GalaxyProps {\n  className?: string;\n}\n\n/**\n * Spiral-arm galaxy SVG star cluster with interactive arm-count selector.\n */\nexport function Galaxy({ className = \"\" }: GalaxyProps) {\n  const [arms, setArms] = useState<2 | 4>(2);\n\n  const stars = useMemo(() => {\n    const out: { x: number; y: number; r: number }[] = [];\n    for (let arm = 0; arm < arms; arm++) {\n      const baseAngle = (arm * Math.PI * 2) / arms;\n      for (let i = 1; i <= 10; i++) {\n        const radius = i * 3.8;\n        const angle = baseAngle + i * 0.42;\n        out.push({\n          x: Math.round((50 + Math.cos(angle) * radius) * 10) / 10,\n          y: Math.round((50 + Math.sin(angle) * radius) * 10) / 10,\n          r: i % 3 === 0 ? 1.6 : 1.0,\n        });\n      }\n    }\n    return out;\n  }, [arms]);\n\n  return (\n    <div\n      className={`inline-flex flex-col items-center gap-3 rounded-2xl border border-[var(--mm-border)] bg-[var(--mm-surface)] p-4 ${className}`.trim()}\n    >\n      <svg viewBox=\"0 0 100 100\" className=\"h-28 w-28 rounded-xl border border-[var(--mm-border)] bg-[#060812]\" aria-label={`${arms}-arm spiral galaxy`}>\n        <circle cx=\"50\" cy=\"50\" r=\"8\" fill=\"var(--mm-accent)\" fillOpacity=\"0.45\" />\n        <circle cx=\"50\" cy=\"50\" r=\"3\" fill=\"#ffffff\" />\n        {stars.map((s, i) => (\n          <circle key={i} cx={s.x} cy={s.y} r={s.r} fill=\"var(--mm-accent)\" />\n        ))}\n      </svg>\n\n      <div role=\"group\" aria-label=\"Spiral arms\" className=\"flex gap-1.5\">\n        {([2, 4] as const).map((count) => (\n          <button\n            key={count}\n            type=\"button\"\n            onClick={() => setArms(count)}\n            aria-pressed={arms === count}\n            className={`rounded-full px-3 py-1 font-mono text-[11px] cursor-pointer ${\n              arms === count\n                ? \"bg-[var(--mm-accent)] text-[var(--mm-accent-fg)] font-semibold\"\n                : \"border border-[var(--mm-border)] bg-[var(--mm-bg)] text-[var(--mm-fg-muted)]\"\n            }`}\n          >\n            {count} Arms\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

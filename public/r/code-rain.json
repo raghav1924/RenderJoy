@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-rain",
+  "type": "registry:component",
+  "title": "Code Rain",
+  "description": "Interactive glyph-rain matrix grid with play/pause and reduced-motion static frame.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/components/code-rain.tsx",
+      "type": "registry:component",
+      "target": "components/renderjoy/code-rain.tsx",
+      "content": "\"use client\";\n\nimport React, { useEffect, useState } from \"react\";\nimport { useReducedMotion } from \"motion/react\";\n\nconst GLYPHS = \"01RENDERJOY<>/*+#\";\n\nexport interface CodeRainProps {\n  cols?: number;\n  rows?: number;\n  className?: string;\n}\n\n/**\n * Interactive glyph-rain matrix grid with play/pause and reduced-motion static frame.\n */\nexport function CodeRain({\n  cols = 10,\n  rows = 5,\n  className = \"\",\n}: CodeRainProps) {\n  const prefersReduced = useReducedMotion();\n  const [running, setRunning] = useState(true);\n  const [tick, setTick] = useState(0);\n\n  useEffect(() => {\n    if (!running || prefersReduced) return;\n    const id = window.setInterval(() => setTick((t) => t + 1), 240);\n    return () => window.clearInterval(id);\n  }, [running, prefersReduced]);\n\n  return (\n    <div\n      className={`inline-flex flex-col items-center gap-3 rounded-2xl border border-[var(--mm-border)] bg-[var(--mm-surface)] p-4 ${className}`.trim()}\n    >\n      <div\n        role=\"img\"\n        aria-label=\"Code rain visual effect\"\n        style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}\n        className=\"grid gap-1 rounded-xl border border-[var(--mm-border)] bg-[var(--mm-bg)] p-3 font-mono text-[11px]\"\n      >\n        {Array.from({ length: cols * rows }, (_, idx) => {\n          const r = Math.floor(idx / cols);\n          const c = idx % cols;\n          const head = (c * 2 + tick) % rows;\n          const isHead = r === head;\n          const char = GLYPHS[(c + r + tick) % GLYPHS.length];\n          return (\n            <span\n              key={idx}\n              className={`flex h-4 w-4 items-center justify-center ${\n                isHead ? \"font-bold text-[var(--mm-accent)]\" : \"text-[var(--mm-fg-muted)] opacity-50\"\n              }`}\n            >\n              {char}\n            </span>\n          );\n        })}\n      </div>\n\n      <button\n        type=\"button\"\n        onClick={() => setRunning((v) => !v)}\n        aria-pressed={running}\n        className=\"rounded-full border border-[var(--mm-border)] bg-[var(--mm-bg)] px-3 py-1 font-mono text-[11px] text-[var(--mm-fg)] hover:border-[var(--mm-accent)] cursor-pointer\"\n      >\n        {running ? \"Pause Rain\" : \"Resume Rain\"}\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

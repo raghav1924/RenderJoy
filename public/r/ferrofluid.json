@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ferrofluid",
+  "type": "registry:component",
+  "title": "Ferrofluid",
+  "description": "Magnetic ferrofluid SVG cluster with Attract/Repel polarity toggle.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/components/ferrofluid.tsx",
+      "type": "registry:component",
+      "target": "components/renderjoy/ferrofluid.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { useReducedMotion } from \"motion/react\";\n\nexport interface FerrofluidProps {\n  className?: string;\n}\n\n/**\n * Magnetic ferrofluid SVG cluster with interactive Attract/Repel polarity toggle.\n */\nexport function Ferrofluid({ className = \"\" }: FerrofluidProps) {\n  const prefersReduced = useReducedMotion();\n  const [polarity, setPolarity] = useState<\"Attract\" | \"Repel\">(\"Attract\");\n  const spikeScale = polarity === \"Attract\" ? 1 : 0.72;\n\n  return (\n    <div\n      className={`inline-flex flex-col items-center gap-3 rounded-2xl border border-[var(--mm-border)] bg-[var(--mm-surface)] p-4 ${className}`.trim()}\n    >\n      <svg viewBox=\"0 0 100 100\" className=\"h-28 w-28 rounded-xl bg-[var(--mm-bg)]\" aria-label={`Ferrofluid polarity: ${polarity}`}>\n        <g\n          transform={`translate(50 50) scale(${spikeScale}) translate(-50 -50)`}\n          style={{ transition: prefersReduced ? \"none\" : \"transform 280ms ease\" }}\n        >\n          <polygon\n            points=\"50,12 58,34 82,28 66,48 88,62 62,64 68,86 50,70 32,86 38,64 12,62 34,48 18,28 42,34\"\n            fill=\"var(--mm-fg)\"\n            stroke=\"var(--mm-accent)\"\n            strokeWidth=\"1.5\"\n          />\n          <circle cx=\"50\" cy=\"50\" r=\"14\" fill=\"var(--mm-accent)\" fillOpacity=\"0.35\" />\n        </g>\n      </svg>\n\n      <div role=\"group\" aria-label=\"Magnetic polarity\" className=\"flex gap-1.5\">\n        {([\"Attract\", \"Repel\"] as const).map((p) => (\n          <button\n            key={p}\n            type=\"button\"\n            onClick={() => setPolarity(p)}\n            aria-pressed={polarity === p}\n            className={`rounded-full px-3 py-1 font-mono text-[11px] cursor-pointer ${\n              polarity === p\n                ? \"bg-[var(--mm-accent)] text-[var(--mm-accent-fg)] font-semibold\"\n                : \"border border-[var(--mm-border)] bg-[var(--mm-bg)] text-[var(--mm-fg-muted)]\"\n            }`}\n          >\n            {p}\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

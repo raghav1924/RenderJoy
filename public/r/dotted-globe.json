@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dotted-globe",
+  "type": "registry:component",
+  "title": "Dotted Globe",
+  "description": "Interactive dotted latitude/longitude globe SVG with rotation toggle.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/components/dotted-globe.tsx",
+      "type": "registry:component",
+      "target": "components/renderjoy/dotted-globe.tsx",
+      "content": "\"use client\";\n\nimport React, { useMemo, useState } from \"react\";\nimport { useReducedMotion } from \"motion/react\";\n\nexport interface DottedGlobeProps {\n  className?: string;\n}\n\n/**\n * Interactive dotted latitude/longitude globe SVG with play/pause rotation.\n */\nexport function DottedGlobe({ className = \"\" }: DottedGlobeProps) {\n  const prefersReduced = useReducedMotion();\n  const [rotating, setRotating] = useState(true);\n\n  const points = useMemo(() => {\n    const out: { x: number; y: number; o: number }[] = [];\n    for (let lat = -60; lat <= 60; lat += 20) {\n      const r = Math.cos((lat * Math.PI) / 180) * 38;\n      const y = 50 + Math.sin((lat * Math.PI) / 180) * 38;\n      for (let lon = -75; lon <= 75; lon += 25) {\n        const x = 50 + Math.sin((lon * Math.PI) / 180) * r;\n        const depth = Math.cos((lon * Math.PI) / 180);\n        out.push({\n          x: Math.round(x * 10) / 10,\n          y: Math.round(y * 10) / 10,\n          o: Math.round((0.3 + depth * 0.7) * 100) / 100,\n        });\n      }\n    }\n    return out;\n  }, []);\n\n  return (\n    <div\n      className={`inline-flex flex-col items-center gap-3 rounded-2xl border border-[var(--mm-border)] bg-[var(--mm-surface)] p-4 ${className}`.trim()}\n    >\n      <svg\n        viewBox=\"0 0 100 100\"\n        className={`h-28 w-28 ${rotating && !prefersReduced ? \"animate-spin\" : \"\"}`}\n        style={rotating && !prefersReduced ? { animationDuration: \"20s\" } : undefined}\n        aria-label=\"Dotted globe\"\n      >\n        <circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"none\" stroke=\"var(--mm-border)\" strokeWidth=\"0.8\" />\n        {points.map((p, i) => (\n          <circle key={i} cx={p.x} cy={p.y} r=\"1.4\" fill=\"var(--mm-accent)\" fillOpacity={p.o} />\n        ))}\n      </svg>\n      <button\n        type=\"button\"\n        onClick={() => setRotating((r) => !r)}\n        aria-pressed={rotating}\n        className=\"rounded-full border border-[var(--mm-border)] bg-[var(--mm-bg)] px-3 py-1 font-mono text-[11px] text-[var(--mm-fg)] hover:border-[var(--mm-accent)] cursor-pointer\"\n      >\n        {rotating ? \"Pause Globe\" : \"Rotate Globe\"}\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

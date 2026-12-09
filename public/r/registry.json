@@ -2706,6 +2706,292 @@
           "target": "components/renderjoy/blog-section.tsx"
         }
       ]
+    },
+    {
+      "name": "wordmark-footer",
+      "type": "registry:component",
+      "title": "Wordmark Footer",
+      "description": "Oversized editorial wordmark footer with interactive link highlights.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/wordmark-footer.tsx",
+          "type": "registry:component",
+          "target": "components/renderjoy/wordmark-footer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gradient-footer",
+      "type": "registry:component",
+      "title": "Gradient Footer",
+      "description": "Ambient accent-gradient footer with interactive operational status pill.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/gradient-footer.tsx",
+          "type": "registry:component",
+          "target": "components/renderjoy/gradient-footer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "editorial-hero",
+      "type": "registry:component",
+      "title": "Editorial Hero",
+      "description": "Magazine-style split editorial hero with interactive edition switcher.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/editorial-hero.tsx",
+          "type": "registry:component",
+          "target": "components/renderjoy/editorial-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scenic-hero",
+      "type": "registry:component",
+      "title": "Scenic Hero",
+      "description": "Layered SVG horizon hero with time-of-day atmospheric mood switcher.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/scenic-hero.tsx",
+          "type": "registry:component",
+          "target": "components/renderjoy/scenic-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "world-map",
+      "type": "registry:component",
+      "title": "World Map",
+      "description": "Interactive SVG regional presence map with selectable edge regions.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/world-map.tsx",
+          "type": "registry:component",
+          "target": "components/renderjoy/world-map.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dotted-globe",
+      "type": "registry:component",
+      "title": "Dotted Globe",
+      "description": "Interactive dotted latitude/longitude globe SVG with rotation toggle.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/dotted-globe.tsx",
+          "type": "registry:component",
+          "target": "components/renderjoy/dotted-globe.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dither-heatmap",
+      "type": "registry:component",
+      "title": "Dither Heatmap",
+      "description": "7x3 dither-shaded activity heatmap grid with selectable cell inspection.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/dither-heatmap.tsx",
+          "type": "registry:component",
+          "target": "components/renderjoy/dither-heatmap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dither-pie",
+      "type": "registry:component",
+      "title": "Dither Pie",
+      "description": "Halftone dither-patterned SVG pie chart with interactive wedge selection.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/dither-pie.tsx",
+          "type": "registry:component",
+          "target": "components/renderjoy/dither-pie.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-rain",
+      "type": "registry:component",
+      "title": "Code Rain",
+      "description": "Interactive glyph-rain matrix grid with play/pause and reduced-motion static frame.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/code-rain.tsx",
+          "type": "registry:component",
+          "target": "components/renderjoy/code-rain.tsx"
+        }
+      ]
+    },
+    {
+      "name": "liquid-gradient",
+      "type": "registry:component",
+      "title": "Liquid Gradient",
+      "description": "Multi-blob ambient mesh gradient stage with interactive palette moods.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/liquid-gradient.tsx",
+          "type": "registry:component",
+          "target": "components/renderjoy/liquid-gradient.tsx"
+        }
+      ]
+    },
+    {
+      "name": "eclipse",
+      "type": "registry:component",
+      "title": "Eclipse",
+      "description": "SVG solar/lunar corona eclipse with interactive phase presets.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/eclipse.tsx",
+          "type": "registry:component",
+          "target": "components/renderjoy/eclipse.tsx"
+        }
+      ]
+    },
+    {
+      "name": "caustics",
+      "type": "registry:component",
+      "title": "Caustics",
+      "description": "SVG water-caustic refraction mesh with interactive intensity preset toggle.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/caustics.tsx",
+          "type": "registry:component",
+          "target": "components/renderjoy/caustics.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ferrofluid",
+      "type": "registry:component",
+      "title": "Ferrofluid",
+      "description": "Magnetic ferrofluid SVG cluster with Attract/Repel polarity toggle.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ferrofluid.tsx",
+          "type": "registry:component",
+          "target": "components/renderjoy/ferrofluid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cymatics",
+      "type": "registry:component",
+      "title": "Cymatics",
+      "description": "Acoustic Chladni resonance SVG nodal ring pattern with harmonic presets.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/cymatics.tsx",
+          "type": "registry:component",
+          "target": "components/renderjoy/cymatics.tsx"
+        }
+      ]
+    },
+    {
+      "name": "thin-film",
+      "type": "registry:component",
+      "title": "Thin Film",
+      "description": "Iridescent thin-film interference surface with selectable viewing angles.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/thin-film.tsx",
+          "type": "registry:component",
+          "target": "components/renderjoy/thin-film.tsx"
+        }
+      ]
+    },
+    {
+      "name": "streaks",
+      "type": "registry:component",
+      "title": "Streaks",
+      "description": "High-velocity diagonal light streaks SVG stage with Warp/Cruise toggle.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/streaks.tsx",
+          "type": "registry:component",
+          "target": "components/renderjoy/streaks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "magma",
+      "type": "registry:component",
+      "title": "Magma",
+      "description": "Molten lava-fissure surface with interactive thermal presets.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/magma.tsx",
+          "type": "registry:component",
+          "target": "components/renderjoy/magma.tsx"
+        }
+      ]
+    },
+    {
+      "name": "warp",
+      "type": "registry:component",
+      "title": "Warp",
+      "description": "Radial hyperspace starfield warp SVG with Sublight/Hyperspace toggle.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/warp.tsx",
+          "type": "registry:component",
+          "target": "components/renderjoy/warp.tsx"
+        }
+      ]
+    },
+    {
+      "name": "galaxy",
+      "type": "registry:component",
+      "title": "Galaxy",
+      "description": "Spiral-arm galaxy SVG star cluster with arm-count presets.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/galaxy.tsx",
+          "type": "registry:component",
+          "target": "components/renderjoy/galaxy.tsx"
+        }
+      ]
+    },
+    {
+      "name": "voxel",
+      "type": "registry:component",
+      "title": "Voxel",
+      "description": "Interactive isometric 3D voxel cube cluster with selectable illumination.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/voxel.tsx",
+          "type": "registry:component",
+          "target": "components/renderjoy/voxel.tsx"
+        }
+      ]
     }
   ]
 }

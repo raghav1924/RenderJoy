@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "caustics",
+  "type": "registry:component",
+  "title": "Caustics",
+  "description": "SVG water-caustic refraction mesh with interactive intensity preset toggle.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/caustics.tsx",
+      "type": "registry:component",
+      "target": "components/renderjoy/caustics.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface CausticsProps {\n  className?: string;\n}\n\n/**\n * SVG water-caustic refraction mesh with interactive intensity preset toggle.\n */\nexport function Caustics({ className = \"\" }: CausticsProps) {\n  const [mode, setMode] = useState<\"Calm\" | \"Ripple\">(\"Calm\");\n  const strokeWidth = mode === \"Calm\" ? 1.2 : 2.4;\n\n  return (\n    <div\n      className={`w-full max-w-sm rounded-2xl border border-[var(--mm-border)] bg-[var(--mm-surface)] p-4 space-y-3 ${className}`.trim()}\n    >\n      <svg\n        viewBox=\"0 0 200 90\"\n        className=\"h-28 w-full rounded-xl border border-[var(--mm-border)] bg-[var(--mm-bg)]\"\n        aria-label={`Caustics refraction: ${mode}`}\n      >\n        <path\n          d=\"M0 30 Q 40 10, 80 35 T 160 30 T 200 40\"\n          fill=\"none\"\n          stroke=\"var(--mm-accent)\"\n          strokeWidth={strokeWidth}\n          strokeOpacity=\"0.8\"\n        />\n        <path\n          d=\"M0 60 Q 50 35, 100 62 T 200 55\"\n          fill=\"none\"\n          stroke=\"var(--mm-accent)\"\n          strokeWidth={strokeWidth}\n          strokeOpacity=\"0.45\"\n        />\n        <path\n          d=\"M20 0 Q 70 45, 120 15 T 190 90\"\n          fill=\"none\"\n          stroke=\"var(--mm-accent)\"\n          strokeWidth={strokeWidth}\n          strokeOpacity=\"0.35\"\n        />\n      </svg>\n\n      <div role=\"group\" aria-label=\"Caustic intensity\" className=\"flex justify-center gap-1.5\">\n        {([\"Calm\", \"Ripple\"] as const).map((m) => (\n          <button\n            key={m}\n            type=\"button\"\n            onClick={() => setMode(m)}\n            aria-pressed={mode === m}\n            className={`rounded-full px-3 py-1 font-mono text-[11px] cursor-pointer ${\n              mode === m\n                ? \"bg-[var(--mm-accent)] text-[var(--mm-accent-fg)] font-semibold\"\n                : \"border border-[var(--mm-border)] bg-[var(--mm-bg)] text-[var(--mm-fg-muted)]\"\n            }`}\n          >\n            {m}\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

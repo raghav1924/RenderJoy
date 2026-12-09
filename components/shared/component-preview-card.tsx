@@ -125,10 +125,26 @@ import { RadialHubDiagram } from "@/registry/components/radial-hub-diagram";
 import { IntegrationBeams } from "@/registry/components/integration-beams";
 import { TeamSection } from "@/registry/components/team-section";
 import { BlogSection } from "@/registry/components/blog-section";
+import { WorldMap } from "@/registry/components/world-map";
+import { DottedGlobe } from "@/registry/components/dotted-globe";
+import { DitherHeatmap } from "@/registry/components/dither-heatmap";
+import { DitherPie } from "@/registry/components/dither-pie";
 import { WordmarkFooter } from "@/registry/components/wordmark-footer";
 import { GradientFooter } from "@/registry/components/gradient-footer";
 import { EditorialHero } from "@/registry/components/editorial-hero";
 import { ScenicHero } from "@/registry/components/scenic-hero";
+import { CodeRain } from "@/registry/components/code-rain";
+import { LiquidGradient } from "@/registry/components/liquid-gradient";
+import { Eclipse } from "@/registry/components/eclipse";
+import { Caustics } from "@/registry/components/caustics";
+import { Ferrofluid } from "@/registry/components/ferrofluid";
+import { Cymatics } from "@/registry/components/cymatics";
+import { ThinFilm } from "@/registry/components/thin-film";
+import { Streaks } from "@/registry/components/streaks";
+import { Magma } from "@/registry/components/magma";
+import { Warp } from "@/registry/components/warp";
+import { Galaxy } from "@/registry/components/galaxy";
+import { Voxel } from "@/registry/components/voxel";
 
 const DEMO_CARDS: DeckCardItem[] = [
   {
@@ -659,6 +675,14 @@ export function ComponentLivePreview({
       return <TeamSection className="scale-[0.8] -my-2" />;
     case "blog-section":
       return <BlogSection className="scale-[0.82]" />;
+    case "world-map":
+      return <WorldMap className="scale-[0.8] -my-2" />;
+    case "dotted-globe":
+      return <DottedGlobe className="scale-[0.84]" />;
+    case "dither-heatmap":
+      return <DitherHeatmap className="scale-[0.86]" />;
+    case "dither-pie":
+      return <DitherPie className="scale-[0.84]" />;
     case "wordmark-footer":
       return <WordmarkFooter className="scale-[0.8]" />;
     case "gradient-footer":
@@ -667,6 +691,30 @@ export function ComponentLivePreview({
       return <EditorialHero className="scale-[0.8]" />;
     case "scenic-hero":
       return <ScenicHero className="scale-[0.8]" />;
+    case "code-rain":
+      return <CodeRain className="scale-[0.86]" />;
+    case "liquid-gradient":
+      return <LiquidGradient className="scale-[0.84]" />;
+    case "eclipse":
+      return <Eclipse className="scale-[0.86]" />;
+    case "caustics":
+      return <Caustics className="scale-[0.84]" />;
+    case "ferrofluid":
+      return <Ferrofluid className="scale-[0.86]" />;
+    case "cymatics":
+      return <Cymatics className="scale-[0.86]" />;
+    case "thin-film":
+      return <ThinFilm className="scale-[0.84]" />;
+    case "streaks":
+      return <Streaks className="scale-[0.84]" />;
+    case "magma":
+      return <Magma className="scale-[0.84]" />;
+    case "warp":
+      return <Warp className="scale-[0.86]" />;
+    case "galaxy":
+      return <Galaxy className="scale-[0.86]" />;
+    case "voxel":
+      return <Voxel className="scale-[0.84]" />;
     default:
       if (slug in SHADER_PRESETS) {
         const meta = SHADER_PRESETS[slug as ShaderPresetId];

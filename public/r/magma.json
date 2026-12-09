@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "magma",
+  "type": "registry:component",
+  "title": "Magma",
+  "description": "Molten lava-fissure surface with interactive thermal presets.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/magma.tsx",
+      "type": "registry:component",
+      "target": "components/renderjoy/magma.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface MagmaProps {\n  className?: string;\n}\n\n/**\n * Molten lava-fissure surface with interactive thermal presets.\n */\nexport function Magma({ className = \"\" }: MagmaProps) {\n  const [state, setState] = useState<\"Dormant\" | \"Erupting\">(\"Erupting\");\n\n  return (\n    <div\n      className={`w-full max-w-sm rounded-2xl border border-[var(--mm-border)] bg-[var(--mm-surface)] p-4 space-y-3 ${className}`.trim()}\n    >\n      <div\n        role=\"img\"\n        aria-label={`Magma state: ${state}`}\n        style={{\n          backgroundImage:\n            state === \"Erupting\"\n              ? \"radial-gradient(circle at 35% 40%, #f97316 0%, #dc2626 42%, #1c1917 85%)\"\n              : \"radial-gradient(circle at 50% 50%, #9a3412 0%, #451a03 45%, #0c0a09 85%)\",\n        }}\n        className=\"flex h-28 w-full items-end rounded-xl border border-[var(--mm-border)] p-3\"\n      >\n        <span className=\"rounded-full bg-black/60 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-amber-200\">\n          Thermal: {state}\n        </span>\n      </div>\n\n      <div role=\"group\" aria-label=\"Magma thermal state\" className=\"flex justify-center gap-1.5\">\n        {([\"Dormant\", \"Erupting\"] as const).map((s) => (\n          <button\n            key={s}\n            type=\"button\"\n            onClick={() => setState(s)}\n            aria-pressed={state === s}\n            className={`rounded-full px-3 py-1 font-mono text-[11px] cursor-pointer ${\n              state === s\n                ? \"bg-[var(--mm-accent)] text-[var(--mm-accent-fg)] font-semibold\"\n                : \"border border-[var(--mm-border)] bg-[var(--mm-bg)] text-[var(--mm-fg-muted)]\"\n            }`}\n          >\n            {s}\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

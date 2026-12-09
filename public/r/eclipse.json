@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "eclipse",
+  "type": "registry:component",
+  "title": "Eclipse",
+  "description": "SVG solar/lunar corona eclipse with interactive phase presets.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/eclipse.tsx",
+      "type": "registry:component",
+      "target": "components/renderjoy/eclipse.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nconst PHASES = {\n  Partial: 36,\n  Totality: 50,\n  \"Diamond Ring\": 44,\n} as const;\n\ntype EclipsePhase = keyof typeof PHASES;\n\nexport interface EclipseProps {\n  className?: string;\n}\n\n/**\n * SVG solar/lunar corona eclipse with interactive phase presets.\n */\nexport function Eclipse({ className = \"\" }: EclipseProps) {\n  const [phase, setPhase] = useState<EclipsePhase>(\"Totality\");\n  const moonCx = PHASES[phase];\n\n  return (\n    <div\n      className={`inline-flex flex-col items-center gap-3 rounded-2xl border border-[var(--mm-border)] bg-[var(--mm-surface)] p-4 ${className}`.trim()}\n    >\n      <svg viewBox=\"0 0 100 100\" className=\"h-28 w-28 rounded-xl bg-[#05060a]\" aria-label={`Eclipse phase: ${phase}`}>\n        <circle cx=\"50\" cy=\"50\" r=\"24\" fill=\"var(--mm-accent)\" fillOpacity=\"0.32\" />\n        <circle cx=\"50\" cy=\"50\" r=\"20\" fill=\"#fef3c7\" />\n        <circle cx={moonCx} cy=\"50\" r=\"19.5\" fill=\"#05060a\" />\n      </svg>\n\n      <div role=\"group\" aria-label=\"Eclipse phase\" className=\"flex gap-1.5\">\n        {(Object.keys(PHASES) as EclipsePhase[]).map((p) => (\n          <button\n            key={p}\n            type=\"button\"\n            onClick={() => setPhase(p)}\n            aria-pressed={phase === p}\n            className={`rounded-full px-2.5 py-1 font-mono text-[10px] cursor-pointer ${\n              phase === p\n                ? \"bg-[var(--mm-accent)] text-[var(--mm-accent-fg)] font-semibold\"\n                : \"border border-[var(--mm-border)] bg-[var(--mm-bg)] text-[var(--mm-fg-muted)]\"\n            }`}\n          >\n            {p}\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

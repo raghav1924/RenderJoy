@@ -806,6 +806,102 @@ const CAPABILITY_MAP: Record<string, CapabilityOverride> = {
     adjustable: false,
     isNew: true,
   },
+  "world-map": {
+    interactions: ["press"],
+    interactionHint: "Click regional nodes to inspect edge latency",
+    adjustable: false,
+    isNew: true,
+  },
+  "dotted-globe": {
+    interactions: ["press"],
+    interactionHint: "Toggle dotted globe rotation",
+    adjustable: false,
+    isNew: true,
+  },
+  "dither-heatmap": {
+    interactions: ["press"],
+    interactionHint: "Click cells to inspect daily commit counts",
+    adjustable: false,
+    isNew: true,
+  },
+  "dither-pie": {
+    interactions: ["press"],
+    interactionHint: "Select wedges to highlight breakdown",
+    adjustable: false,
+    isNew: true,
+  },
+  "code-rain": {
+    interactions: ["press"],
+    interactionHint: "Pause or resume falling glyph columns",
+    adjustable: false,
+    isNew: true,
+  },
+  "liquid-gradient": {
+    interactions: ["press"],
+    interactionHint: "Switch Aurora, Solar, or Cobalt mesh moods",
+    adjustable: false,
+    isNew: true,
+  },
+  "eclipse": {
+    interactions: ["press"],
+    interactionHint: "Switch Partial, Totality, or Diamond Ring phase",
+    adjustable: false,
+    isNew: true,
+  },
+  "caustics": {
+    interactions: ["press"],
+    interactionHint: "Toggle Calm or Ripple refraction intensity",
+    adjustable: false,
+    isNew: true,
+  },
+  "ferrofluid": {
+    interactions: ["press"],
+    interactionHint: "Toggle Attract or Repel magnetic polarity",
+    adjustable: false,
+    isNew: true,
+  },
+  "cymatics": {
+    interactions: ["press"],
+    interactionHint: "Switch 240Hz, 432Hz, or 640Hz harmonic rings",
+    adjustable: false,
+    isNew: true,
+  },
+  "thin-film": {
+    interactions: ["press"],
+    interactionHint: "Switch 15°, 45°, or 75° interference angle",
+    adjustable: false,
+    isNew: true,
+  },
+  "streaks": {
+    interactions: ["press"],
+    interactionHint: "Toggle Warp or Cruise streak velocity",
+    adjustable: false,
+    isNew: true,
+  },
+  "magma": {
+    interactions: ["press"],
+    interactionHint: "Switch Dormant or Erupting thermal state",
+    adjustable: false,
+    isNew: true,
+  },
+  "warp": {
+    interactions: ["press"],
+    interactionHint: "Toggle Sublight or Hyperspace starfield",
+    adjustable: false,
+    isNew: true,
+  },
+  "galaxy": {
+    interactions: ["press"],
+    interactionHint: "Switch 2-arm or 4-arm spiral galaxy",
+    adjustable: false,
+    isNew: true,
+  },
+  "voxel": {
+    interactions: ["press"],
+    interactionHint: "Toggle individual isometric voxel illumination",
+    adjustable: false,
+    isNew: true,
+  },
 };
 
 export function resolveComponentCapabilities(params: {

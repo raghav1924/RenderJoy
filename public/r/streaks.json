@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "streaks",
+  "type": "registry:component",
+  "title": "Streaks",
+  "description": "High-velocity diagonal light streaks SVG stage with Warp/Cruise toggle.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/streaks.tsx",
+      "type": "registry:component",
+      "target": "components/renderjoy/streaks.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface StreaksProps {\n  className?: string;\n}\n\n/**\n * High-velocity diagonal light streaks SVG stage with Warp/Cruise toggle.\n */\nexport function Streaks({ className = \"\" }: StreaksProps) {\n  const [warp, setWarp] = useState(false);\n\n  return (\n    <div\n      className={`w-full max-w-sm rounded-2xl border border-[var(--mm-border)] bg-[var(--mm-surface)] p-4 space-y-3 ${className}`.trim()}\n    >\n      <svg\n        viewBox=\"0 0 200 90\"\n        className=\"h-28 w-full rounded-xl border border-[var(--mm-border)] bg-[var(--mm-bg)]\"\n        aria-label={`Light streaks mode: ${warp ? \"Warp\" : \"Cruise\"}`}\n      >\n        {[18, 36, 54, 72].map((y, i) => (\n          <line\n            key={y}\n            x1={warp ? 10 + i * 8 : 30 + i * 12}\n            y1={y}\n            x2={warp ? 190 : 140 + i * 10}\n            y2={y - 12}\n            stroke=\"var(--mm-accent)\"\n            strokeWidth={warp ? \"2.6\" : \"1.5\"}\n            strokeOpacity={0.4 + i * 0.15}\n            strokeLinecap=\"round\"\n          />\n        ))}\n      </svg>\n\n      <button\n        type=\"button\"\n        onClick={() => setWarp((w) => !w)}\n        aria-pressed={warp}\n        className=\"rounded-full border border-[var(--mm-border)] bg-[var(--mm-bg)] px-3 py-1 font-mono text-[11px] text-[var(--mm-fg)] hover:border-[var(--mm-accent)] cursor-pointer\"\n      >\n        Mode: {warp ? \"Warp\" : \"Cruise\"}\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

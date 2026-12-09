@@ -1,5 +1,67 @@
 # CHANGELOG.md — RenderJoy
 
+## [0.53.0] — 2026-12-09 (UX Polish — Smooth Page & FloatingToolbar Morphing Transitions)
+### Added
+- `components/site/app-shell.tsx`: Wrapped route content in `<AnimatePresence mode="wait" initial={false}>` + `<motion.div key={pathname}>` for smooth page-to-page entrance/exit transitions with `useReducedMotion()` support.
+- `components/shell/floating-toolbar.tsx`: Wrapped floating dock pills in `<LayoutGroup id="floating-toolbar">` with `motion.div` `layout`/`layoutId` spring transitions and `<AnimatePresence mode="popLayout">` so the floating menu smoothly expands/collapses between `/components` and `/components/[slug]`.
+
+## [0.52.0] — 2026-12-09 (UX Polish — Minimal FloatingToolbar on /components)
+### Changed
+- `components/shell/floating-toolbar.tsx`: Added `"catalog"` toolbar mode for `/components` so the floating dock displays only relevant navigation and appearance controls (Home logo, Menu/Sidebar toggle, Search `⌘K`, and Website appearance switch), hiding package/prompt, viewport, replay, reset, and fullscreen buttons.
+- `tests/workspace.test.tsx`: Added unit test verifying `/components` renders only logo, menu, search, and theme switch in `FloatingToolbar`.
+
+## [0.51.0] — 2026-12-09 (Priority 4 — Wave 6 Visual Effects Batch 4 · 162 Components)
+### Added
+- `registry/components/magma.tsx`: Molten lava-fissure surface with interactive Dormant/Erupting thermal presets.
+- `registry/components/warp.tsx`: Radial hyperspace starfield warp SVG with Sublight/Hyperspace toggle.
+- `registry/components/galaxy.tsx`: Spiral-arm galaxy SVG star cluster with interactive 2-arm and 4-arm presets.
+- `registry/components/voxel.tsx`: Interactive isometric 3D voxel cube cluster with selectable cube illumination.
+- `registry.json` & `public/r/*.json`: Added manifests for all 4 Wave 6 Visual Effects Batch 4 components (`169` validated registry items total).
+
+### Changed
+- `lib/catalog.ts`, `lib/catalog-interactions.ts`, `lib/inventory.ts`, `components/shared/component-preview-card.tsx`, `components/studio/component-studio.tsx`: Added all 4 Wave 6 Visual Effects Batch 4 components (`162` implemented components total) and wired live previews.
+- `public/llms.txt` & `public/llms-full.txt`: Synchronized counts (`162` implemented components, `169` validated registry items).
+- `tests/wave6-effects.test.tsx`, `tests/homepage.test.tsx`, `tests/inventory.test.tsx`, `tests/phase213-bencho.test.tsx`, `tests/phase29-themes.test.tsx`, `tests/planes-shell.test.tsx`: Added unit tests for the 4 new Visual Effects and updated count assertions (`158` -> `162`, `9,396` theme/mode combinations).
+
+## [0.50.0] — 2026-12-09 (Priority 4 — Wave 6 Visual Effects Batch 3 · 158 Components)
+### Added
+- `registry/components/ferrofluid.tsx`: Magnetic ferrofluid SVG cluster with interactive Attract/Repel polarity toggle.
+- `registry/components/cymatics.tsx`: Acoustic Chladni resonance SVG nodal ring pattern with harmonic presets (`240Hz`, `432Hz`, `640Hz`).
+- `registry/components/thin-film.tsx`: Iridescent thin-film interference surface with selectable viewing angles (`15°`, `45°`, `75°`).
+- `registry/components/streaks.tsx`: High-velocity diagonal light streaks SVG stage with Warp/Cruise toggle.
+- `registry.json` & `public/r/*.json`: Added manifests for all 4 Wave 6 Visual Effects Batch 3 components (`165` validated registry items total).
+
+### Changed
+- `lib/catalog.ts`, `lib/catalog-interactions.ts`, `lib/inventory.ts`, `components/shared/component-preview-card.tsx`, `components/studio/component-studio.tsx`: Added all 4 Wave 6 Visual Effects Batch 3 components (`158` implemented components total) and wired live previews.
+- `public/llms.txt` & `public/llms-full.txt`: Synchronized counts (`158` implemented components, `165` validated registry items).
+- `tests/wave6-effects.test.tsx`, `tests/homepage.test.tsx`, `tests/inventory.test.tsx`, `tests/phase213-bencho.test.tsx`, `tests/phase29-themes.test.tsx`, `tests/planes-shell.test.tsx`: Added unit tests for the 4 new Visual Effects and updated count assertions (`154` -> `158`, `9,164` theme/mode combinations).
+
+## [0.49.0] — 2026-12-09 (Priority 4 — Wave 6 Visual Effects Batch 2 · 154 Components)
+### Added
+- `registry/components/code-rain.tsx`: Interactive glyph-rain matrix grid with play/pause and reduced-motion static frame.
+- `registry/components/liquid-gradient.tsx`: Multi-blob ambient mesh gradient stage with interactive palette moods (`Aurora`, `Solar`, `Cobalt`).
+- `registry/components/eclipse.tsx`: SVG solar/lunar corona eclipse with interactive phase presets (`Partial`, `Totality`, `Diamond Ring`).
+- `registry/components/caustics.tsx`: SVG water-caustic refraction mesh with interactive intensity preset toggle.
+- `registry.json` & `public/r/*.json`: Added manifests for all 4 Wave 6 Visual Effects Batch 2 components (`161` validated registry items total).
+
+### Changed
+- `lib/catalog.ts`, `lib/catalog-interactions.ts`, `lib/inventory.ts`, `components/shared/component-preview-card.tsx`, `components/studio/component-studio.tsx`: Added all 4 Wave 6 Visual Effects Batch 2 components (`154` implemented components total) and wired live previews.
+- `public/llms.txt` & `public/llms-full.txt`: Synchronized counts (`154` implemented components, `161` validated registry items).
+- `tests/wave6-effects.test.tsx`, `tests/homepage.test.tsx`, `tests/inventory.test.tsx`, `tests/phase213-bencho.test.tsx`, `tests/phase29-themes.test.tsx`, `tests/planes-shell.test.tsx`: Added unit tests for the 4 new Visual Effects and updated count assertions (`150` -> `154`, `8,932` theme/mode combinations).
+
+## [0.48.0] — 2026-12-09 (Priority 4 — Wave 7 Sections & Charts Batch 5 · 150 Components)
+### Added
+- `registry/components/world-map.tsx`: Interactive SVG regional presence map with selectable edge regions and latency readout.
+- `registry/components/dotted-globe.tsx`: Interactive dotted latitude/longitude globe SVG with play/pause rotation.
+- `registry/components/dither-heatmap.tsx`: 7x3 dither-shaded activity heatmap grid with selectable cell inspection.
+- `registry/components/dither-pie.tsx`: Halftone dither-patterned SVG pie chart with interactive wedge selection.
+- `registry.json` & `public/r/*.json`: Added manifests for all 4 Wave 7 Batch 5 components (`157` validated registry items total).
+
+### Changed
+- `lib/catalog.ts`, `lib/catalog-interactions.ts`, `lib/inventory.ts`, `components/shared/component-preview-card.tsx`, `components/studio/component-studio.tsx`: Added all 4 Wave 7 Batch 5 components (`150` implemented components total) and wired live previews.
+- `public/llms.txt` & `public/llms-full.txt`: Synchronized counts (`150` implemented components, `157` validated registry items).
+- `tests/wave7-blocks.test.tsx`, `tests/homepage.test.tsx`, `tests/inventory.test.tsx`, `tests/phase213-bencho.test.tsx`, `tests/phase29-themes.test.tsx`, `tests/planes-shell.test.tsx`: Added unit tests for the 4 new components and updated count assertions (`146` -> `150`, `8,700` theme/mode combinations).
+
 ## [0.47.0] — 2026-11-28 (Priority 4 — Wave 7 Heroes & Footers Batch 2)
 ### Added
 - `registry/components/wordmark-footer.tsx`: Oversized editorial wordmark footer with interactive link highlights.

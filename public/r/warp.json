@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "warp",
+  "type": "registry:component",
+  "title": "Warp",
+  "description": "Radial hyperspace starfield warp SVG with Sublight/Hyperspace toggle.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/warp.tsx",
+      "type": "registry:component",
+      "target": "components/renderjoy/warp.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nconst RAYS = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];\n\nexport interface WarpProps {\n  className?: string;\n}\n\n/**\n * Radial hyperspace starfield warp SVG with Sublight/Hyperspace toggle.\n */\nexport function Warp({ className = \"\" }: WarpProps) {\n  const [hyperspace, setHyperspace] = useState(true);\n\n  return (\n    <div\n      className={`inline-flex flex-col items-center gap-3 rounded-2xl border border-[var(--mm-border)] bg-[var(--mm-surface)] p-4 ${className}`.trim()}\n    >\n      <svg\n        viewBox=\"0 0 100 100\"\n        className=\"h-28 w-28 rounded-xl border border-[var(--mm-border)] bg-[#06070c]\"\n        aria-label={`Warp drive: ${hyperspace ? \"Hyperspace\" : \"Sublight\"}`}\n      >\n        {RAYS.map((deg) => {\n          const rad = (deg * Math.PI) / 180;\n          const r1 = hyperspace ? 10 : 24;\n          const r2 = hyperspace ? 46 : 30;\n          return (\n            <line\n              key={deg}\n              x1={50 + Math.cos(rad) * r1}\n              y1={50 + Math.sin(rad) * r1}\n              x2={50 + Math.cos(rad) * r2}\n              y2={50 + Math.sin(rad) * r2}\n              stroke=\"var(--mm-accent)\"\n              strokeWidth={hyperspace ? \"1.6\" : \"2\"}\n              strokeLinecap=\"round\"\n            />\n          );\n        })}\n        <circle cx=\"50\" cy=\"50\" r=\"3\" fill=\"#ffffff\" />\n      </svg>\n\n      <button\n        type=\"button\"\n        onClick={() => setHyperspace((h) => !h)}\n        aria-pressed={hyperspace}\n        className=\"rounded-full border border-[var(--mm-border)] bg-[var(--mm-bg)] px-3 py-1 font-mono text-[11px] text-[var(--mm-fg)] hover:border-[var(--mm-accent)] cursor-pointer\"\n      >\n        {hyperspace ? \"Hyperspace\" : \"Sublight\"}\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

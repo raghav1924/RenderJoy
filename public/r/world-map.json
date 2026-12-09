@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "world-map",
+  "type": "registry:component",
+  "title": "World Map",
+  "description": "Interactive SVG regional presence map with selectable edge regions.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/world-map.tsx",
+      "type": "registry:component",
+      "target": "components/renderjoy/world-map.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nconst REGIONS = [\n  { id: \"na\", label: \"North America\", x: 24, y: 38, latency: \"14ms\", nodes: 18 },\n  { id: \"eu\", label: \"Europe\", x: 52, y: 32, latency: \"21ms\", nodes: 14 },\n  { id: \"apac\", label: \"Asia Pacific\", x: 78, y: 46, latency: \"29ms\", nodes: 12 },\n  { id: \"latam\", label: \"South America\", x: 34, y: 68, latency: \"36ms\", nodes: 6 },\n];\n\nexport interface WorldMapProps {\n  className?: string;\n}\n\n/**\n * Interactive SVG regional presence map with selectable edge regions.\n */\nexport function WorldMap({ className = \"\" }: WorldMapProps) {\n  const [selectedId, setSelectedId] = useState(REGIONS[0].id);\n  const active = REGIONS.find((r) => r.id === selectedId) ?? REGIONS[0];\n\n  return (\n    <div\n      className={`w-full max-w-md rounded-2xl border border-[var(--mm-border)] bg-[var(--mm-surface)] p-4 space-y-3 text-left ${className}`.trim()}\n    >\n      <div className=\"relative h-36 w-full overflow-hidden rounded-xl border border-[var(--mm-border)] bg-[var(--mm-bg)]\">\n        <svg viewBox=\"0 0 200 100\" className=\"h-full w-full opacity-35\" aria-hidden=\"true\">\n          <path d=\"M22 25 L55 20 L62 44 L36 52 Z\" fill=\"var(--mm-border)\" />\n          <path d=\"M52 54 L70 54 L66 84 L48 76 Z\" fill=\"var(--mm-border)\" />\n          <path d=\"M88 20 L122 18 L118 46 L92 44 Z\" fill=\"var(--mm-border)\" />\n          <path d=\"M128 24 L176 28 L170 62 L134 56 Z\" fill=\"var(--mm-border)\" />\n        </svg>\n\n        {REGIONS.map((region) => {\n          const isSelected = region.id === active.id;\n          return (\n            <button\n              key={region.id}\n              type=\"button\"\n              onClick={() => setSelectedId(region.id)}\n              aria-label={`Select ${region.label}`}\n              aria-pressed={isSelected}\n              style={{ left: `${region.x}%`, top: `${region.y}%` }}\n              className={`absolute -translate-x-1/2 -translate-y-1/2 h-3.5 w-3.5 rounded-full cursor-pointer transition-transform ${\n                isSelected\n                  ? \"scale-125 bg-[var(--mm-accent)] ring-4 ring-[var(--mm-accent)]/25\"\n                  : \"bg-[var(--mm-fg-muted)] hover:scale-110\"\n              }`}\n            />\n          );\n        })}\n      </div>\n\n      <div className=\"flex items-center justify-between text-xs\">\n        <div>\n          <p className=\"font-semibold text-[var(--mm-fg)]\">{active.label}</p>\n          <p className=\"font-mono text-[10px] text-[var(--mm-fg-muted)]\">\n            {active.nodes} active PoPs\n          </p>\n        </div>\n        <span className=\"rounded-full bg-[var(--mm-bg)] px-2.5 py-1 font-mono text-[11px] text-[var(--mm-accent)]\">\n          {active.latency}\n        </span>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

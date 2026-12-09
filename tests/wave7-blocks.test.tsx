@@ -37,6 +37,10 @@ import { WordmarkFooter } from "@/registry/components/wordmark-footer";
 import { GradientFooter } from "@/registry/components/gradient-footer";
 import { EditorialHero } from "@/registry/components/editorial-hero";
 import { ScenicHero } from "@/registry/components/scenic-hero";
+import { WorldMap } from "@/registry/components/world-map";
+import { DottedGlobe } from "@/registry/components/dotted-globe";
+import { DitherHeatmap } from "@/registry/components/dither-heatmap";
+import { DitherPie } from "@/registry/components/dither-pie";
 import DocsPage from "@/app/docs/page";
 
 describe("Wave 7 Blocks & Wave 8 Developer Resources", () => {
@@ -322,5 +326,35 @@ describe("Wave 7 Blocks & Wave 8 Developer Resources", () => {
     render(<ScenicHero />);
     fireEvent.click(screen.getByRole("button", { name: "Midnight" }));
     expect(screen.getByText("Quiet Orbit")).toBeInTheDocument();
+  });
+
+  it("WorldMap selects region node and displays latency", () => {
+    render(<WorldMap />);
+    fireEvent.click(screen.getByRole("button", { name: "Select Europe" }));
+    expect(screen.getByText("Europe")).toBeInTheDocument();
+    expect(screen.getByText("21ms")).toBeInTheDocument();
+  });
+
+  it("DottedGlobe toggles globe rotation", () => {
+    render(<DottedGlobe />);
+    const btn = screen.getByRole("button", { name: "Pause Globe" });
+    fireEvent.click(btn);
+    expect(screen.getByRole("button", { name: "Rotate Globe" })).toHaveAttribute(
+      "aria-pressed",
+      "false"
+    );
+  });
+
+  it("DitherHeatmap updates selected day readout", () => {
+    render(<DitherHeatmap />);
+    fireEvent.click(screen.getByRole("button", { name: "Day 1: 4 commits" }));
+    expect(screen.getByText("Day 1: 4 commits")).toBeInTheDocument();
+  });
+
+  it("DitherPie switches selected wedge", () => {
+    render(<DitherPie />);
+    const webglBtn = screen.getByRole("button", { name: /WebGL/i });
+    fireEvent.click(webglBtn);
+    expect(webglBtn).toHaveAttribute("aria-pressed", "true");
   });
 });

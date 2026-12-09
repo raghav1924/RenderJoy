@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scenic-hero",
+  "type": "registry:component",
+  "title": "Scenic Hero",
+  "description": "Layered SVG horizon hero with time-of-day atmospheric mood switcher.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/scenic-hero.tsx",
+      "type": "registry:component",
+      "target": "components/renderjoy/scenic-hero.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nconst MOODS = {\n  Dawn: { skyOpacity: 0.2, label: \"First Light\" },\n  Dusk: { skyOpacity: 0.38, label: \"Golden Horizon\" },\n  Midnight: { skyOpacity: 0.55, label: \"Quiet Orbit\" },\n} as const;\n\ntype MoodKey = keyof typeof MOODS;\n\nexport interface ScenicHeroProps {\n  className?: string;\n}\n\n/**\n * Layered SVG horizon hero with time-of-day atmospheric mood switcher.\n */\nexport function ScenicHero({ className = \"\" }: ScenicHeroProps) {\n  const [mood, setMood] = useState<MoodKey>(\"Dusk\");\n  const current = MOODS[mood];\n\n  return (\n    <section\n      className={`w-full max-w-lg overflow-hidden rounded-2xl border border-[var(--mm-border)] bg-[var(--mm-surface)] p-5 text-left space-y-3 ${className}`.trim()}\n    >\n      <div className=\"relative h-24 w-full overflow-hidden rounded-xl border border-[var(--mm-border)] bg-[var(--mm-bg)]\">\n        <svg viewBox=\"0 0 240 80\" className=\"h-full w-full\" aria-hidden=\"true\">\n          <rect width=\"240\" height=\"80\" fill=\"var(--mm-accent)\" fillOpacity={current.skyOpacity} />\n          <circle cx=\"185\" cy=\"26\" r=\"12\" fill=\"var(--mm-accent)\" fillOpacity=\"0.65\" />\n          <path d=\"M0 64 Q 70 42 140 58 T 240 52 L 240 80 L 0 80 Z\" fill=\"var(--mm-surface)\" />\n        </svg>\n        <span className=\"absolute bottom-2 left-3 font-mono text-[10px] font-semibold text-[var(--mm-fg)]\">\n          {current.label}\n        </span>\n      </div>\n\n      <div className=\"flex items-center justify-between gap-2\">\n        <h3 className=\"text-sm font-bold text-[var(--mm-fg)]\">Scenic Horizon</h3>\n        <div role=\"group\" aria-label=\"Scenic mood\" className=\"flex gap-1\">\n          {(Object.keys(MOODS) as MoodKey[]).map((m) => (\n            <button\n              key={m}\n              type=\"button\"\n              onClick={() => setMood(m)}\n              aria-pressed={mood === m}\n              className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] cursor-pointer ${\n                mood === m\n                  ? \"bg-[var(--mm-accent)] text-[var(--mm-accent-fg)] font-semibold\"\n                  : \"border border-[var(--mm-border)] text-[var(--mm-fg-muted)]\"\n              }`}\n            >\n              {m}\n            </button>\n          ))}\n        </div>\n      </div>\n    </section>\n  );\n}\n"
+    }
+  ]
+}

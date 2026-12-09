@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "liquid-gradient",
+  "type": "registry:component",
+  "title": "Liquid Gradient",
+  "description": "Multi-blob ambient mesh gradient stage with interactive palette moods.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/liquid-gradient.tsx",
+      "type": "registry:component",
+      "target": "components/renderjoy/liquid-gradient.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nconst MOODS = {\n  Aurora: \"radial-gradient(circle at 25% 30%, #38bdf8 0%, transparent 55%), radial-gradient(circle at 75% 70%, #a855f7 0%, transparent 55%)\",\n  Solar: \"radial-gradient(circle at 30% 35%, #fb7185 0%, transparent 55%), radial-gradient(circle at 75% 65%, #f59e0b 0%, transparent 55%)\",\n  Cobalt: \"radial-gradient(circle at 25% 65%, #2563eb 0%, transparent 55%), radial-gradient(circle at 75% 30%, #2dd4bf 0%, transparent 55%)\",\n} as const;\n\ntype Mood = keyof typeof MOODS;\n\nexport interface LiquidGradientProps {\n  className?: string;\n}\n\n/**\n * Multi-blob ambient mesh gradient stage with interactive palette moods.\n */\nexport function LiquidGradient({ className = \"\" }: LiquidGradientProps) {\n  const [mood, setMood] = useState<Mood>(\"Aurora\");\n\n  return (\n    <div\n      className={`w-full max-w-sm rounded-2xl border border-[var(--mm-border)] bg-[var(--mm-surface)] p-4 space-y-3 ${className}`.trim()}\n    >\n      <div\n        role=\"img\"\n        aria-label={`${mood} liquid gradient`}\n        style={{ backgroundImage: MOODS[mood] }}\n        className=\"flex h-32 w-full items-end rounded-xl border border-[var(--mm-border)] bg-[var(--mm-bg)] p-3\"\n      >\n        <span className=\"rounded-full bg-[var(--mm-bg)]/80 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--mm-fg)]\">\n          {mood} Mesh\n        </span>\n      </div>\n\n      <div role=\"group\" aria-label=\"Gradient mood\" className=\"flex justify-center gap-1.5\">\n        {(Object.keys(MOODS) as Mood[]).map((m) => (\n          <button\n            key={m}\n            type=\"button\"\n            onClick={() => setMood(m)}\n            aria-pressed={mood === m}\n            className={`rounded-full px-3 py-1 font-mono text-[11px] cursor-pointer ${\n              mood === m\n                ? \"bg-[var(--mm-accent)] text-[var(--mm-accent-fg)] font-semibold\"\n                : \"border border-[var(--mm-border)] bg-[var(--mm-bg)] text-[var(--mm-fg-muted)]\"\n            }`}\n          >\n            {m}\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

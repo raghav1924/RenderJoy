@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "editorial-hero",
+  "type": "registry:component",
+  "title": "Editorial Hero",
+  "description": "Magazine-style split editorial hero with interactive edition switcher.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/editorial-hero.tsx",
+      "type": "registry:component",
+      "target": "components/renderjoy/editorial-hero.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nconst EDITIONS = [\n  { id: \"01\", title: \"Issue 01 · Kinetic Systems\", summary: \"Crafted spring curves and scoped design tokens.\" },\n  { id: \"02\", title: \"Issue 02 · Tactile Audio\", summary: \"Zero-dependency procedural Web Audio synthesis.\" },\n];\n\nexport interface EditorialHeroProps {\n  className?: string;\n}\n\n/**\n * Magazine-style split editorial hero with interactive edition switcher.\n */\nexport function EditorialHero({ className = \"\" }: EditorialHeroProps) {\n  const [editionId, setEditionId] = useState(\"01\");\n  const current = EDITIONS.find((e) => e.id === editionId) ?? EDITIONS[0];\n\n  return (\n    <section\n      className={`w-full max-w-lg rounded-2xl border border-[var(--mm-border)] bg-[var(--mm-surface)] p-5 text-left space-y-3 ${className}`.trim()}\n    >\n      <div className=\"flex items-center justify-between\">\n        <span className=\"font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--mm-accent)]\">\n          Editorial Monograph\n        </span>\n        <div role=\"group\" aria-label=\"Select edition\" className=\"flex gap-1\">\n          {EDITIONS.map((ed) => (\n            <button\n              key={ed.id}\n              type=\"button\"\n              onClick={() => setEditionId(ed.id)}\n              aria-pressed={editionId === ed.id}\n              className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] cursor-pointer ${\n                editionId === ed.id\n                  ? \"bg-[var(--mm-accent)] text-[var(--mm-accent-fg)] font-semibold\"\n                  : \"border border-[var(--mm-border)] text-[var(--mm-fg-muted)]\"\n              }`}\n            >\n              #{ed.id}\n            </button>\n          ))}\n        </div>\n      </div>\n\n      <h3 className=\"text-xl font-bold tracking-tight text-[var(--mm-fg)]\">{current.title}</h3>\n      <p className=\"text-xs text-[var(--mm-fg-muted)]\">{current.summary}</p>\n    </section>\n  );\n}\n"
+    }
+  ]
+}

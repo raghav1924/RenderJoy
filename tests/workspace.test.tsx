@@ -64,6 +64,27 @@ describe("Phase 2.11 — Unified Application Shell & Appearance Isolation", () =
     expect(screen.queryByRole("toolbar", { name: "Floating workspace controls" })).not.toBeInTheDocument();
   });
 
+  it("shows only logo, menu, search, and theme switch in FloatingToolbar on /components", () => {
+    mockPathname = "/components";
+    render(
+      <RenderJoyProvider>
+        <AppShell>
+          <div>Catalogue Content</div>
+        </AppShell>
+      </RenderJoyProvider>
+    );
+
+    expect(screen.getByRole("link", { name: "Home" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Toggle navigation" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Open command palette/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Website appearance:/i })).toBeInTheDocument();
+
+    expect(screen.queryByRole("button", { name: "Copy prompt options" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Desktop preview" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Replay animation" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Reset component state" })).not.toBeInTheDocument();
+  });
+
   it("opens CommandPalette with Cmd+K and filters entries", () => {
     mockPathname = "/motion";
     render(

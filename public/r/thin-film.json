@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "thin-film",
+  "type": "registry:component",
+  "title": "Thin Film",
+  "description": "Iridescent thin-film interference surface with selectable viewing angles.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/thin-film.tsx",
+      "type": "registry:component",
+      "target": "components/renderjoy/thin-film.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nconst ANGLES = {\n  \"15°\": \"linear-gradient(15deg, rgba(56,189,248,0.45), rgba(236,72,153,0.45), rgba(250,204,21,0.35))\",\n  \"45°\": \"linear-gradient(45deg, rgba(168,85,247,0.5), rgba(45,212,191,0.45), rgba(56,189,248,0.4))\",\n  \"75°\": \"linear-gradient(75deg, rgba(251,113,133,0.5), rgba(99,102,241,0.45), rgba(52,211,153,0.4))\",\n} as const;\n\ntype Angle = keyof typeof ANGLES;\n\nexport interface ThinFilmProps {\n  className?: string;\n}\n\n/**\n * Iridescent thin-film interference surface with selectable viewing angles.\n */\nexport function ThinFilm({ className = \"\" }: ThinFilmProps) {\n  const [angle, setAngle] = useState<Angle>(\"45°\");\n\n  return (\n    <div\n      className={`w-full max-w-sm rounded-2xl border border-[var(--mm-border)] bg-[var(--mm-surface)] p-4 space-y-3 ${className}`.trim()}\n    >\n      <div\n        role=\"img\"\n        aria-label={`Thin film interference at ${angle}`}\n        style={{ backgroundImage: ANGLES[angle] }}\n        className=\"flex h-28 w-full items-end rounded-xl border border-[var(--mm-border)] bg-[var(--mm-bg)] p-3\"\n      >\n        <span className=\"rounded-full bg-[var(--mm-bg)]/85 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--mm-fg)]\">\n          Incidence: {angle}\n        </span>\n      </div>\n\n      <div role=\"group\" aria-label=\"Viewing angle\" className=\"flex justify-center gap-1.5\">\n        {(Object.keys(ANGLES) as Angle[]).map((a) => (\n          <button\n            key={a}\n            type=\"button\"\n            onClick={() => setAngle(a)}\n            aria-pressed={angle === a}\n            className={`rounded-full px-3 py-1 font-mono text-[11px] cursor-pointer ${\n              angle === a\n                ? \"bg-[var(--mm-accent)] text-[var(--mm-accent-fg)] font-semibold\"\n                : \"border border-[var(--mm-border)] bg-[var(--mm-bg)] text-[var(--mm-fg-muted)]\"\n            }`}\n          >\n            {a}\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}
