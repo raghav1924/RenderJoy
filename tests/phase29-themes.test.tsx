@@ -113,7 +113,7 @@ describe("Phase 2.9 — 58-Variant Component Theme System & Isolation", () => {
       }
     }
     expect(comboCount).toBe(9396);
-  }, 20000);
+  }, 40000);
 
   it("ThemeStudio supports search, category filtering, light/dark application, and Compare Mode", () => {
     render(

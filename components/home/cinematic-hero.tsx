@@ -18,6 +18,7 @@ import { ProgressRing } from "@/registry/components/progress-ring";
 import { RippleButton } from "@/registry/components/ripple-button";
 import { RenderJoyTheme } from "@/components/theme/theme-scope";
 import { SculpturalSilk } from "@/components/home/sculptural-silk";
+import { ShaderBackground } from "@/registry/components/shader-background";
 import { KineticBrandMark } from "@/components/brand/kinetic-brand-mark";
 import { CATALOG_ITEMS } from "@/lib/catalog";
 import { BRAND } from "@/lib/brand";
@@ -118,12 +119,19 @@ export function CinematicHero() {
             : "relative isolate flex min-h-[calc(100svh-64px)] lg:sticky lg:top-16 lg:h-[calc(100svh-64px)] flex-col items-center justify-center overflow-hidden border-b border-[var(--ws-border)] bg-[var(--ws-bg)] px-4 py-8 sm:px-6 sm:py-10"
         }
       >
-        {/* Layer A: Dominant 3D-Shaded Sculptural Silk Ribbon (Scroll outer + Pointer-reactive Canvas) */}
+        {/* Layer A: Volumetric WebGL LogoFlare + Sculptural Silk Backdrop */}
         <motion.div
           aria-hidden="true"
           style={prefersReduced ? undefined : { scale: silkScale, opacity: silkOpacity }}
           className="pointer-events-none absolute inset-0 -z-10"
         >
+          <ShaderBackground
+            preset="logo-flare"
+            interactive={!prefersReduced}
+            speed={0.65}
+            intensity={0.92}
+            className="absolute inset-0 h-full w-full opacity-45 dark:opacity-75"
+          />
           <SculpturalSilk
             scrollProgress={prefersReduced ? 0 : scrollVal}
             pointerX={prefersReduced ? 0 : pointerCoords.x}
@@ -276,13 +284,22 @@ export function CinematicHero() {
             className="relative z-10 mx-auto max-w-2xl py-8 text-center space-y-6"
           >
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col items-center gap-3"
+              initial={prefersReduced ? false : { opacity: 0, scale: 0.92, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col items-center gap-4"
             >
-              <KineticBrandMark size={22} className="text-[var(--ws-text-primary)]" />
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ws-text-secondary)]">
+              <div
+                data-hero-brand-medallion="true"
+                className="liquid-glass relative flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-[28px] p-4"
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-[28px] bg-radial from-[var(--ws-accent)]/25 via-transparent to-transparent"
+                />
+                <KineticBrandMark size={64} className="relative z-10 text-[var(--ws-text-primary)]" />
+              </div>
+              <p className="liquid-glass-pill px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ws-text-secondary)]">
                 {BRAND.name} · {IMPLEMENTED_COUNT} Components · 58 Theme Variants · Flow
               </p>
             </motion.div>

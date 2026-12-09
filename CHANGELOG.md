@@ -1,5 +1,16 @@
 # CHANGELOG.md — RenderJoy
 
+## [0.54.0] — 2026-12-09 (Liquid Glass Redesign — WebGL Hero, Floating Navbar, Infinite Marquee & Chrome Footer)
+### Added
+- `docs/DESIGN_INSPIRATION_AND_LIQUID_GLASS.md`: Synthesized Liquid Glass optical design language, reference site patterns (`designmd.app`, `getdesign.md`, `recent.design`, `useplanes.com`, `bencho.dev`, `scrollshaders.com`, `footer.design`, etc.), and future enhancement roadmap.
+- `registry/components/infinite-component-marquee.tsx`: Dual-track infinite scrolling component showcase with hover pause, `Pause/Resume Stream` toggle, and `prefers-reduced-motion` grid fallback, mounted on `app/page.tsx`.
+
+### Changed
+- `app/globals.css`: Added iOS/macOS 26 Liquid Glass tokens (`--ws-glass-*`) and `.liquid-glass`, `.liquid-glass-pill`, `.liquid-glass-chrome-text` utilities.
+- `components/site/navbar.tsx`: Redesigned to a compact transparent bar at `scrollY = 0` that smoothly morphs into a floating Liquid Glass pill on scroll.
+- `components/home/cinematic-hero.tsx`: Added a large `64px` `KineticBrandMark` inside a Liquid Glass medallion paired with `ShaderBackground` (`logo-flare` WebGL) behind the hero stage.
+- `components/site/footer.tsx`: Upgraded to a 4-column editorial layout anchored by an oversized sculpted Liquid Glass / Chrome `RENDERJOY` wordmark.
+
 ## [0.53.0] — 2026-12-09 (UX Polish — Smooth Page & FloatingToolbar Morphing Transitions)
 ### Added
 - `components/site/app-shell.tsx`: Wrapped route content in `<AnimatePresence mode="wait" initial={false}>` + `<motion.div key={pathname}>` for smooth page-to-page entrance/exit transitions with `useReducedMotion()` support.

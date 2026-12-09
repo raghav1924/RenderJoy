@@ -40,6 +40,10 @@
   --ws-error: #dc2626;
   --ws-shadow-floating: 0 5px 18px rgba(0, 0, 0, 0.07);
   --ws-shadow-menu: 0 12px 35px rgba(0, 0, 0, 0.13);
+  --ws-glass-bg: rgba(255, 255, 255, 0.56);
+  --ws-glass-border: rgba(255, 255, 255, 0.72);
+  --ws-glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(15, 23, 42, 0.06);
+  --ws-glass-shadow: 0 14px 40px -10px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 
 [data-appearance="dark"],
@@ -67,6 +71,59 @@
   --ws-error: #eb737b;
   --ws-shadow-floating: 0 6px 22px rgba(0, 0, 0, 0.45);
   --ws-shadow-menu: 0 14px 40px rgba(0, 0, 0, 0.6);
+  --ws-glass-bg: rgba(18, 19, 24, 0.56);
+  --ws-glass-border: rgba(255, 255, 255, 0.16);
+  --ws-glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+  --ws-glass-shadow: 0 18px 48px -12px rgba(0, 0, 0, 0.65), 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* iOS / macOS 26 Liquid Glass Surfaces */
+.liquid-glass {
+  background: var(--ws-glass-bg);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid var(--ws-glass-border);
+  box-shadow: var(--ws-glass-specular), var(--ws-glass-shadow);
+}
+
+.liquid-glass-pill {
+  background: var(--ws-glass-bg);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid var(--ws-glass-border);
+  box-shadow: var(--ws-glass-specular), var(--ws-glass-shadow);
+  border-radius: 9999px;
+}
+
+.liquid-glass-chrome-text {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #cbd5e1 26%,
+    #1e293b 52%,
+    #09090b 78%,
+    #94a3b8 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.16));
+}
+
+[data-appearance="dark"] .liquid-glass-chrome-text,
+.dark .liquid-glass-chrome-text {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e2e8f0 24%,
+    #64748b 54%,
+    #18181b 82%,
+    #cbd5e1 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.55));
 }
 
 body {

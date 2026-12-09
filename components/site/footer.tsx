@@ -10,21 +10,30 @@ const FOOTER_GROUPS: Array<{
   links: Array<{ href: string; label: string; external?: boolean }>;
 }> = [
   {
-    heading: "Explore",
+    heading: "Browse",
     links: [
-      { href: "/components", label: "Components" },
-      { href: "/themes", label: "Themes" },
-      { href: "/flow", label: "Flow Orchestrator" },
-      { href: "/pricing", label: "Pricing & Pro" },
+      { href: "/components", label: "All Components" },
+      { href: "/themes", label: "29 Themes" },
+      { href: "/flow", label: "Flow Kit" },
+      { href: "/bench", label: "Bench" },
     ],
   },
   {
-    heading: "Labs",
+    heading: "Docs",
     links: [
-      { href: "/bench", label: "Bench" },
+      { href: "/docs", label: "Introduction" },
+      { href: "/docs/installation", label: "Installation" },
       { href: "/motion", label: "Motion Lab" },
       { href: "/sounds", label: "Sound Lab" },
-      { href: "/docs/installation", label: "Documentation" },
+    ],
+  },
+  {
+    heading: "Pro",
+    links: [
+      { href: "/pricing", label: "Pricing" },
+      { href: "/pricing#license", label: "License Key" },
+      { href: "/llms.txt", label: "llms.txt" },
+      { href: "/r/registry.json", label: "Registry JSON" },
     ],
   },
   {
@@ -39,29 +48,28 @@ const FOOTER_GROUPS: Array<{
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-[var(--ws-border)] bg-[var(--ws-surface)] text-[var(--ws-text-primary)]">
-      <div className="relative z-10 mx-auto max-w-[1400px] px-4 pt-16 pb-14 sm:px-8 sm:pt-24">
-        {/* Top Row: Left Identity + Right Grouped Navigation Columns */}
-        <div className="grid gap-12 border-b border-[var(--ws-border)] pb-14 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-5">
+    <footer className="relative overflow-hidden border-t border-[var(--ws-border)] bg-[var(--ws-bg)] text-[var(--ws-text-primary)]">
+      <div className="relative z-10 mx-auto max-w-[1400px] px-4 pt-16 pb-4 sm:px-8 sm:pt-20">
+        {/* Top Row: Left Liquid Glass Identity + Right 4-Column Navigation */}
+        <div className="grid gap-12 border-b border-[var(--ws-border-subtle)] pb-14 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-4">
             <div className="inline-flex items-center gap-2.5 text-[var(--ws-text-primary)]">
-              <KineticBrandMark size={22} />
+              <KineticBrandMark size={24} />
               <RenderJoyWordmark className="text-base" />
             </div>
-            <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[var(--ws-text-primary)] sm:text-3xl">
-              Make something memorable.
-            </h2>
-            <p className="max-w-sm text-sm leading-relaxed text-[var(--ws-text-secondary)]">
+            <p className="max-w-xs text-sm leading-relaxed text-[var(--ws-text-secondary)]">
               {BRAND.description}
             </p>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ws-text-muted)]">
-              {BRAND.name} · {BRAND.tagline}
-            </p>
+            <div className="inline-flex items-center gap-2 rounded-full liquid-glass-pill px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--ws-text-secondary)]">
+              <span>{BRAND.name}</span>
+              <span>·</span>
+              <span>{BRAND.tagline}</span>
+            </div>
           </div>
 
           <nav
             aria-label="Footer navigation"
-            className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7 lg:justify-items-end"
+            className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8 lg:justify-items-end"
           >
             {FOOTER_GROUPS.map((group) => (
               <div key={group.heading} className="space-y-3 min-w-0">
@@ -99,22 +107,8 @@ export function Footer() {
           </nav>
         </div>
 
-        {/* Oversized RenderJoy Signature */}
-        <div className="flex flex-col items-start justify-between gap-6 py-12 sm:flex-row sm:items-end sm:py-16">
-          <div className="flex items-center gap-4 sm:gap-8 text-[var(--ws-text-primary)]">
-            <KineticBrandMark
-              size={84}
-              className="h-14 w-14 shrink-0 sm:h-20 sm:w-20 lg:h-24 lg:w-24"
-            />
-            <span className="select-none text-5xl font-semibold leading-[0.88] tracking-[-0.045em] sm:text-7xl lg:text-[116px]">
-              R<span className="font-normal opacity-65">ender</span>J
-              <span className="font-normal opacity-65">oy</span>
-            </span>
-          </div>
-        </div>
-
         {/* Fine Bottom Hairline */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--ws-border-subtle)] pt-6 text-xs text-[var(--ws-text-muted)]">
+        <div className="flex flex-wrap items-center justify-between gap-4 py-6 text-xs text-[var(--ws-text-muted)]">
           <span>
             © 2026 {BRAND.name} — {BRAND.tagline}.
           </span>
@@ -122,13 +116,23 @@ export function Footer() {
             v{BRAND.version} · {BRAND.registryNamespace}
           </span>
         </div>
+
+        {/* Sculpted Chrome / Liquid Glass Wordmark Signature (Anchored at Bottom Edge) */}
+        <div className="relative mt-2 flex items-end justify-center overflow-hidden pt-2">
+          <span
+            aria-label={BRAND.name}
+            className="liquid-glass-chrome-text select-none text-center text-[15vw] font-black uppercase leading-[0.82] tracking-[-0.055em] sm:text-[13vw] lg:text-[176px]"
+          >
+            RENDERJOY
+          </span>
+        </div>
       </div>
 
-      {/* Broad Halftone Dot-Field Artwork Along Lower Edge */}
+      {/* Subtle Halftone & Specular Glass Horizon Glow Along Lower Edge */}
       <div
         aria-hidden="true"
         data-footer-halftone="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-[radial-gradient(var(--ws-text-primary)_1px,transparent_1px)] [background-size:10px_10px] opacity-[0.14] [mask-image:linear-gradient(to_top,black_18%,transparent_100%)]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-[radial-gradient(var(--ws-text-primary)_1px,transparent_1px)] [background-size:10px_10px] opacity-[0.08] [mask-image:linear-gradient(to_top,black_18%,transparent_100%)]"
       />
     </footer>
   );

@@ -142,9 +142,11 @@ describe("Planes UI Design & Interaction Specification", () => {
       </RenderJoyProvider>
     );
 
-    expect(screen.getByText("Explore")).toBeInTheDocument();
-    expect(screen.getByText("Labs")).toBeInTheDocument();
+    expect(screen.getByText("Browse")).toBeInTheDocument();
+    expect(screen.getByText("Docs")).toBeInTheDocument();
+    expect(screen.getByText("Pro")).toBeInTheDocument();
     expect(screen.getByText("Connect")).toBeInTheDocument();
+    expect(screen.getByText("RENDERJOY")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "hello@renderjoy.dev" })).toHaveAttribute(
       "href",
       "mailto:hello@renderjoy.dev"

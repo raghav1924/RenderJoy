@@ -76,7 +76,13 @@ describe("Phase 2.12 — Editorial Brand Identity & Homepage Redesign", () => {
     expect(screen.getByRole("link", { name: /Browse 162 Components/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Read Installation Docs/i })).toBeInTheDocument();
 
-    // Editorial Footer
-    expect(screen.getByRole("heading", { name: "Make something memorable." })).toBeInTheDocument();
+    // Hero WebGL + Brand Medallion + Infinite Marquee
+    expect(document.querySelector('[data-hero-brand-medallion="true"]')).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Every interaction, in continuous motion." })
+    ).toBeInTheDocument();
+
+    // Sculpted Liquid Glass Wordmark Footer
+    expect(screen.getByText("RENDERJOY")).toBeInTheDocument();
   }, 15000);
 });

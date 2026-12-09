@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CinematicHero } from "@/components/home/cinematic-hero";
 import { CapabilityStrip } from "@/components/home/capability-strip";
+import { InfiniteComponentMarquee } from "@/registry/components/infinite-component-marquee";
 import { ExhibitionGallery } from "@/components/site/exhibition-gallery";
 import { ThemesFlowSplit } from "@/components/home/themes-flow-split";
 import { CATALOG_ITEMS } from "@/lib/catalog";
@@ -17,6 +18,9 @@ export default function HomePage() {
 
       {/* Beat 3: Compact Capability Strip */}
       <CapabilityStrip />
+
+      {/* Beat 3.5: Infinite Scroll Liquid Glass Component Stream */}
+      <InfiniteComponentMarquee />
 
       {/* Beat 4–6: Curated Exhibition, Split Themes+Flow, Closing CTA */}
       <div className="space-y-24 pt-20 sm:space-y-32 sm:pt-28">
