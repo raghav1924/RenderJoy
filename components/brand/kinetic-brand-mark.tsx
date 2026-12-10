@@ -20,11 +20,13 @@ interface ImpactWave {
  */
 export function KineticBrandMark({
   size = 24,
+  variant = "default",
   className,
   enableWave = true,
   onClick,
 }: {
   size?: number;
+  variant?: "default" | "titanium";
   className?: string;
   enableWave?: boolean;
   onClick?: (e: React.MouseEvent<HTMLSpanElement>) => void;
@@ -108,7 +110,7 @@ export function KineticBrandMark({
               }
         }
       >
-        <RenderJoyMark size={size} />
+        <RenderJoyMark size={size} variant={variant} />
       </span>
 
       {enableWave &&

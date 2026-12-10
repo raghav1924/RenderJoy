@@ -76,10 +76,11 @@ describe("Phase 2.12 — Editorial Brand Identity & Homepage Redesign", () => {
     expect(screen.getByRole("link", { name: /Browse 162 Components/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Read Installation Docs/i })).toBeInTheDocument();
 
-    // Hero WebGL + Brand Medallion + Infinite Marquee
+    // Hero WebGL + Brand Medallion + Infinite 2D Canvas
     expect(document.querySelector('[data-hero-brand-medallion="true"]')).toBeInTheDocument();
+    expect(document.querySelector('[data-hero-shader="fluted-glass"]')).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Every interaction, in continuous motion." })
+      screen.getByRole("heading", { name: "Drag or scroll through 162+ live specimens." })
     ).toBeInTheDocument();
 
     // Sculpted Liquid Glass Wordmark Footer

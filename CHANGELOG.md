@@ -1,5 +1,22 @@
 # CHANGELOG.md — RenderJoy
 
+## [0.55.1] — 2026-12-09 (Clear Fluted Glass Hero & Titanium Metallic Logo)
+### Changed
+- `components/home/hero-optical-webgl.tsx`: Simplified to architectural **Fluted Glass** only with crisp cylindrical glass refraction, specular catchlights, and zero blur, grain, or opaque scrim.
+- `components/brand/renderjoy-logo.tsx` & `components/brand/kinetic-brand-mark.tsx`: Added `variant="titanium"` with multi-stop obsidian-black & brushed titanium metallic gradients, diagonal specular sheen, and machined chamfered rim strokes.
+- `components/home/cinematic-hero.tsx`: Removed surrounding floating specimen cards, radial blur/opacity scrim, shader switcher pill, and rounded app-icon container; mounted the `140px` titanium `KineticBrandMark` directly over the clear Fluted Glass stage.
+
+## [0.55.0] — 2026-12-09 (Apple Liquid Glass Overhaul, Fluted Glass/Prism/Mercury WebGL & 2D Infinite Canvas)
+### Added
+- `components/home/hero-optical-webgl.tsx`: Custom GLSL WebGL optical background with live `Fluted Glass`, `Chromatic Prism`, and `Mercury` shader modes, replacing `logo-flare` + `SculpturalSilk` on `/`.
+- `registry/components/infinite-scroll-gallery.tsx`: True 2D infinite-wrapping, drag- and wheel-pannable 4-column component canvas with 4-edge vignette fade, mounted on `app/page.tsx`.
+- `app/layout.tsx`: Added global `#apple-liquid-glass` SVG `<feDisplacementMap>` refraction filter.
+
+### Changed
+- `app/globals.css` & `components/shell/floating-toolbar.tsx`: Upgraded `.liquid-glass` & `.liquid-glass-pill` with true iOS 26 multi-layered specular bevel rims (`::before` mask-composite) and optical refraction.
+- `components/site/footer.tsx`: Redesigned into an original Liquid Glass spatial dock panel with a translucent refractive `RENDERJOY` wordmark over an ambient prism glow.
+- `tests/homepage.test.tsx`: Updated assertions for `[data-hero-shader="fluted-glass"]` and `InfiniteScrollGallery`.
+
 ## [0.54.0] — 2026-12-09 (Liquid Glass Redesign — WebGL Hero, Floating Navbar, Infinite Marquee & Chrome Footer)
 ### Added
 - `docs/DESIGN_INSPIRATION_AND_LIQUID_GLASS.md`: Synthesized Liquid Glass optical design language, reference site patterns (`designmd.app`, `getdesign.md`, `recent.design`, `useplanes.com`, `bencho.dev`, `scrollshaders.com`, `footer.design`, etc.), and future enhancement roadmap.

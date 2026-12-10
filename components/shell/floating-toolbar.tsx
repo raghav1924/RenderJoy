@@ -110,9 +110,9 @@ export function FloatingToolbar() {
     setTimeout(() => setCopiedPkg(false), 1500);
   };
 
-  // ~30% tighter visual scale with frosted glass while preserving accessible hit targets
+  // ~30% tighter visual scale with Apple iOS 26 Liquid Glass while preserving accessible hit targets
   const pillClass =
-    "flex items-center gap-0.5 rounded-full border border-[var(--ws-border)] bg-[var(--ws-floating)]/80 p-0.5 shadow-[var(--ws-shadow-floating)] backdrop-blur-xl";
+    "liquid-glass-pill flex items-center gap-0.5 p-0.5";
 
   const iconBtnClass =
     "relative inline-flex h-6 w-6 items-center justify-center rounded-full text-[var(--ws-text-secondary)] hover:bg-[var(--ws-surface-hover)] hover:text-[var(--ws-text-primary)] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ws-text-primary)] after:absolute after:-inset-1.5 after:content-['']";

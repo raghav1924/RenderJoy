@@ -17,6 +17,12 @@ export default function RootLayout({
   return (
     <html lang="en" data-appearance="light" data-theme="minimalism" data-skin="minimalism">
       <body className="min-h-screen bg-[var(--ws-bg)] text-[var(--ws-text-primary)] antialiased selection:bg-[var(--ws-accent)] selection:text-[var(--ws-accent-fg)]">
+        <svg aria-hidden="true" className="pointer-events-none fixed h-0 w-0 opacity-0">
+          <filter id="apple-liquid-glass">
+            <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
         <RenderJoyProvider>
           <AppShell>{children}</AppShell>
         </RenderJoyProvider>
